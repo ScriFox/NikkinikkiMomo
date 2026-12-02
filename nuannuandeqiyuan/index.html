@@ -24,13 +24,13 @@
 *{margin:0;padding:0;box-sizing:border-box;}
 html,body{
   width:100%;height:100%;
-  overflow:hidden;              /* 关键：禁止原生滚动，翻页由JS控制 */
+  overflow:hidden;
   background:#FDF6F0;
   color:var(--ink);
   font-family:var(--font-main);
   cursor:none;
 }
-a,button,input{cursor:none;}
+a,button,input,textarea{cursor:none;}
 ::selection{background:var(--pink-soft);color:var(--ink);}
 
 /* ==================== 碎玻璃晶格底层 ==================== */
@@ -75,7 +75,7 @@ a,button,input{cursor:none;}
 }
 @keyframes mistFlow{0%{transform:translate(0,0) scale(1);}100%{transform:translate(2%,-2%) scale(1.08);}}
 
-/* ==================== 视频光标 ==================== */
+/* ==================== 视频光标（桌面） ==================== */
 #cursorVideo{
   position:fixed;left:0;top:0;
   width:48px;height:48px;
@@ -90,7 +90,27 @@ a,button,input{cursor:none;}
 #cursorVideo.hover{transform:translate(-50%,-50%) scale(1.25);opacity:1;}
 #cursorVideo.pressed{transform:translate(-50%,-50%) scale(.88);}
 
-/* ==================== 音乐开关（右上角，小框大音符） ==================== */
+/* ==================== 移动端光标 ==================== */
+#cursorDot{
+  position:fixed;left:0;top:0;
+  width:20px;height:20px;
+  border-radius:50%;
+  background:radial-gradient(circle, #fff 0%, #FBD0DF 35%, #F26D9A 70%, transparent 100%);
+  box-shadow:0 0 12px #F26D9A, 0 0 24px #FBD0DF;
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+  display:none;
+  opacity:.9;
+  transition:transform .1s ease-out;
+}
+#cursorDot.pressed{transform:translate(-50%,-50%) scale(.8);}
+@media (pointer: coarse){
+  #cursorVideo{display:none !important;}
+  #cursorDot{display:block;}
+}
+
+/* ==================== 音乐开关（右上角） ==================== */
 #musicBtn{
   position:fixed;right:22px;top:22px;z-index:9000;
   width:34px;height:34px;border-radius:50%;
@@ -133,7 +153,6 @@ a,button,input{cursor:none;}
   pointer-events:auto;
   z-index:5;
 }
-/* 离开时往上翻，像翻书页 */
 .page.leave-up{
   opacity:0;
   transform:translateY(-60px) scale(.98) rotateX(6deg);
@@ -334,6 +353,85 @@ a,button,input{cursor:none;}
   border-radius:999px;padding:3px 12px;
 }
 
+/* ==================== 内容页：单图 + 图上大文本框 ==================== */
+#contentPage .content-wrap{
+  width:min(760px,92vw);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  /* 标题和图片之间收紧，去掉 sec-sub 后靠 margin-top 控制 */
+  margin-top:-16px;
+}
+
+/* 单图卡片：比之前大，接近回忆卡片宽度 */
+.content-image-card{
+  position:relative;
+  width:min(480px,88vw);
+  aspect-ratio:3200 / 2136;       /* 更大的图片框 */
+  border-radius:22px;
+  overflow:hidden;
+  border:none;
+  background:transparent;
+  backdrop-filter:none;
+  box-shadow:none;
+}
+/* 图片铺满 */
+.content-image-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+/* 没图时占位 */
+.content-image-card .img-placeholder{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px;
+  color:var(--ink-soft);font-size:13px;letter-spacing:.1em;
+  pointer-events:none;
+}
+.content-image-card .img-placeholder .icon{
+  font-size:32px;color:var(--pink);opacity:.6;
+}
+
+/* 图上文本框：占图片内部缩小一圈的大小，不是小长条 */
+.text-overlay{
+  position:absolute;
+  inset:8%;
+  width:auto;
+  height:auto;
+  resize:none;
+  border-radius:16px;
+  border:1px solid transparent;
+  background:transparent;
+  backdrop-filter:none;
+  padding:14px 16px;
+  font-family:var(--font-main);
+  font-size:13px;
+  line-height:1.8;
+  color:var(--ink);
+  outline:none;
+  letter-spacing:.03em;
+  box-shadow:none;
+  transition:background .25s, border-color .25s, box-shadow .25s;
+}
+.text-overlay:focus{
+  background:rgba(255,253,249,.4);
+  border-color:var(--pink);
+  box-shadow:0 0 0 3px rgba(242,109,154,.15);
+}
+.text-overlay:focus{
+  background:rgba(255,253,249,.85);
+  border-color:var(--pink);
+  box-shadow:0 0 0 3px rgba(242,109,154,.15), 0 6px 24px rgba(74,63,68,.1);
+}
+.text-overlay::placeholder{color:var(--ink-soft);opacity:.6;}
+
+@media (max-width:600px){
+  .content-image-card{width:min(340px,88vw);}
+  .text-overlay{font-size:12px;padding:10px 12px;}
+}
+
 /* ==================== 祝福弹窗 ==================== */
 #blessing{
   position:fixed;inset:0;z-index:9500;
@@ -402,17 +500,20 @@ a,button,input{cursor:none;}
 <div id="crystal-bg"></div>
 <div id="color-mist"></div>
 
-<!-- 视频光标 -->
+<!-- 视频光标（桌面） -->
 <video id="cursorVideo" muted loop playsinline autoplay preload="auto">
   <source src="嗷呜暖暖.mp4" type="video/mp4">
 </video>
 
-<!-- 音乐：你后续上传 bgm.mp3 即可，未上传时静音无报错 -->
+<!-- 移动端光标 -->
+<div id="cursorDot"></div>
+
+<!-- 音乐 -->
 <audio id="bgm" loop preload="auto">
   <source src="bgm.mp3" type="audio/mpeg">
 </audio>
 
-<!-- 音乐开关（右上角） -->
+<!-- 音乐开关 -->
 <button id="musicBtn" title="音乐开关">♪</button>
 
 <!-- 翻页指示点 -->
@@ -502,8 +603,28 @@ a,button,input{cursor:none;}
     </div>
   </div>
 
-  <!-- 第 5 页：页脚 -->
-  <div class="page" data-page="4" id="page-footer">
+  <!-- 第 5 页：单图 + 图上大文本框 -->
+  <div class="page" data-page="4" id="contentPage">
+    <h2 class="sec-title">留一张照片</h2>
+    <div class="divider" style="margin-bottom:20px;"></div>
+
+    <div class="content-wrap">
+      <!-- 单图卡片：尺寸比之前大，和标题间距收紧 -->
+      <div class="content-image-card">
+        <!-- 把 src 换成你自己的图片路径 -->
+        <img src="神秘代码.png" alt="" id="contentImg">
+        <div class="img-placeholder" id="imgPlaceholder">
+          <span class="icon">🖼</span>
+          <span>图片位置</span>
+        </div>
+        <!-- 图上文本框：inset 8% 就是“图片缩小一圈”的大小 -->
+        <textarea class="text-overlay" id="overlayText" maxlength="200" placeholder="在图上写一点…">哈哈哈</textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- 第 6 页：页脚 -->
+  <div class="page" data-page="5" id="page-footer">
     <span class="foot-star">✦</span>
     <p>
       愿你眼里的星光，永远明亮；<br>
@@ -529,39 +650,44 @@ const CONFIG = {
 };
 
 /* =========================================================
-   1. 视频光标：鼠标 + 触摸
+   1. 光标
    ========================================================= */
 const cursorVideo = document.getElementById("cursorVideo");
+const cursorDot = document.getElementById("cursorDot");
+const isTouch = matchMedia("(pointer: coarse)").matches;
+
 window.addEventListener("mousemove", (e) => {
   cursorVideo.style.left = e.clientX + "px";
   cursorVideo.style.top  = e.clientY + "px";
 });
-window.addEventListener("touchmove", (e) => {
-  const t = e.touches[0];
-  if (t) { cursorVideo.style.left = t.clientX + "px"; cursorVideo.style.top = t.clientY + "px"; }
-}, { passive: true });
-window.addEventListener("touchstart", (e) => {
-  const t = e.touches[0];
-  if (t) {
-    cursorVideo.style.left = t.clientX + "px";
-    cursorVideo.style.top  = t.clientY + "px";
-    cursorVideo.classList.add("pressed");
-  }
-}, { passive: true });
-window.addEventListener("touchend", () => cursorVideo.classList.remove("pressed"), { passive: true });
-document.querySelectorAll("button, input, .mem-card, .cake").forEach(el => {
-  el.addEventListener("mouseenter", () => cursorVideo.classList.add("hover"));
-  el.addEventListener("mouseleave", () => cursorVideo.classList.remove("hover"));
-});
-window.addEventListener("mousedown", () => cursorVideo.classList.add("pressed"));
-window.addEventListener("mouseup",   () => cursorVideo.classList.remove("pressed"));
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) cursorVideo.pause();
-  else cursorVideo.play().catch(() => {});
-});
+
+if (isTouch) {
+  window.addEventListener("touchmove", (e) => {
+    const t = e.touches[0];
+    if (t) { cursorDot.style.left = t.clientX + "px"; cursorDot.style.top = t.clientY + "px"; }
+  }, { passive: true });
+  window.addEventListener("touchstart", (e) => {
+    const t = e.touches[0];
+    if (t) { cursorDot.style.left = t.clientX + "px"; cursorDot.style.top = t.clientY + "px"; cursorDot.classList.add("pressed"); }
+  }, { passive: true });
+  window.addEventListener("touchend", () => cursorDot.classList.remove("pressed"), { passive: true });
+}
+
+if (!isTouch) {
+  document.querySelectorAll("button, input, .mem-card, .cake, textarea").forEach(el => {
+    el.addEventListener("mouseenter", () => cursorVideo.classList.add("hover"));
+    el.addEventListener("mouseleave", () => cursorVideo.classList.remove("hover"));
+  });
+  window.addEventListener("mousedown", () => cursorVideo.classList.add("pressed"));
+  window.addEventListener("mouseup",   () => cursorVideo.classList.remove("pressed"));
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) cursorVideo.pause();
+    else cursorVideo.play().catch(() => {});
+  });
+}
 
 /* =========================================================
-   2. 分页翻页逻辑（滚轮 / 触摸 / 指示点）
+   2. 分页翻页
    ========================================================= */
 (function pager() {
   const pages = [...document.querySelectorAll(".page")];
@@ -569,9 +695,8 @@ document.addEventListener("visibilitychange", () => {
   const total = pages.length;
   let current = 0;
   let animating = false;
-  const LOCK_MS = 750;          // 与 CSS 过渡时长一致，防止连翻
+  const LOCK_MS = 750;
 
-  // 生成指示点
   pages.forEach((_, i) => {
     const d = document.createElement("div");
     d.className = "dot" + (i === 0 ? " active" : "");
@@ -596,19 +721,15 @@ document.addEventListener("visibilitychange", () => {
     const nextPage = pages[next];
     const goingDown = next > current;
 
-    // 上一页离开：往上翻
     prevPage.classList.remove("active");
     prevPage.classList.add(goingDown ? "leave-up" : "leave-down");
 
-    // 下一页从反方向进入
     nextPage.classList.remove("leave-up", "leave-down");
-    // 强制重置初始位置（避免继承上一页的 leave 状态）
     nextPage.style.transition = "none";
     nextPage.style.transform = goingDown
       ? "translateY(60px) scale(.98) rotateX(-6deg)"
       : "translateY(-60px) scale(.98) rotateX(6deg)";
     nextPage.style.opacity = "0";
-    // 强制重排
     void nextPage.offsetHeight;
     nextPage.style.transition = "";
     nextPage.style.transform = "";
@@ -624,14 +745,13 @@ document.addEventListener("visibilitychange", () => {
     }, LOCK_MS);
   }
 
-  /* ---------- 滚轮 ---------- */
   let wheelAccum = 0;
   let wheelTimer = null;
   window.addEventListener("wheel", (e) => {
+    if (e.target.closest("textarea")) return;
     e.preventDefault();
     if (animating) return;
     wheelAccum += e.deltaY;
-    // 累计到阈值才翻页，避免一滑到底
     if (Math.abs(wheelAccum) < 40) {
       clearTimeout(wheelTimer);
       wheelTimer = setTimeout(() => { wheelAccum = 0; }, 150);
@@ -642,27 +762,25 @@ document.addEventListener("visibilitychange", () => {
     goTo(current + dir);
   }, { passive: false });
 
-  /* ---------- 触摸 ---------- */
   let touchStartY = 0;
   let touchStartTime = 0;
   window.addEventListener("touchstart", (e) => {
-    if (e.target.closest("input, button")) return;
+    if (e.target.closest("input, button, textarea")) return;
     touchStartY = e.touches[0].clientY;
     touchStartTime = Date.now();
   }, { passive: true });
   window.addEventListener("touchend", (e) => {
-    if (e.target.closest("input, button")) return;
+    if (e.target.closest("input, button, textarea")) return;
     const endY = e.changedTouches[0].clientY;
-    const dy = touchStartY - endY;       // 正数=上滑=下一页
+    const dy = touchStartY - endY;
     const dt = Date.now() - touchStartTime;
-    // 滑动距离 > 50px 或快速滑动
     if (Math.abs(dy) > 50 || (Math.abs(dy) > 20 && dt < 250)) {
       goTo(current + (dy > 0 ? 1 : -1));
     }
   }, { passive: true });
 
-  /* ---------- 键盘 ---------- */
   window.addEventListener("keydown", (e) => {
+    if (e.target.closest("textarea, input")) return;
     if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
       e.preventDefault(); goTo(current + 1);
     } else if (e.key === "ArrowUp" || e.key === "PageUp") {
@@ -670,12 +788,11 @@ document.addEventListener("visibilitychange", () => {
     }
   });
 
-  // 暴露给其他模块
   window.__pagerGoTo = goTo;
 })();
 
 /* =========================================================
-   3. 打字机（进入首页后启动）
+   3. 打字机（首页）
    ========================================================= */
 const typeText = document.getElementById("typeText");
 let typingStarted = false;
@@ -698,11 +815,10 @@ function startTyping() {
     }
   })();
 }
-// 页面加载后启动打字（首页已经 active）
 setTimeout(startTyping, 600);
 
 /* =========================================================
-   4. 烟花：碎晶光点
+   4. 烟花
    ========================================================= */
 const fireworkColors = ["#F26D9A","#FBD0DF","#4FB0D8","#C8E8F5","#D4B896","#A57CFF"];
 function launchFirework(x, y, count = 50) {
@@ -742,7 +858,7 @@ function launchFirework(x, y, count = 50) {
   })();
 }
 window.addEventListener("click", (e) => {
-  if (e.target.closest("button, input, #blessing")) return;
+  if (e.target.closest("button, input, textarea, #blessing")) return;
   launchFirework(e.clientX, e.clientY);
 });
 
@@ -868,34 +984,28 @@ document.querySelectorAll(".mem-card").forEach(card => {
 });
 
 /* =========================================================
-   8. 音乐：播放你后续上传的 bgm.mp3
+   8. 音乐
    ========================================================= */
 const bgm = document.getElementById("bgm");
 const musicBtn = document.getElementById("musicBtn");
 let musicOn = false;
 
-// 尝试播放（浏览器可能拦截，需用户交互）
 function tryPlay() {
   if (!bgm.src) return;
   bgm.play().then(() => {
     musicOn = true;
     musicBtn.classList.add("playing");
-  }).catch(() => {
-    // 静默失败，等用户点按钮
-  });
+  }).catch(() => {});
 }
 
-// 用户第一次点击页面任意处时尝试播放
 window.addEventListener("click", function firstPlay() {
   tryPlay();
   window.removeEventListener("click", firstPlay);
 }, { once: true });
 
-// 音乐按钮：切换播放/暂停
 musicBtn.addEventListener("click", (e) => {
   e.stopPropagation();
   if (!bgm.src) {
-    // 没有音乐文件时，按钮只做视觉反馈
     musicBtn.classList.toggle("playing");
     return;
   }
@@ -911,10 +1021,43 @@ musicBtn.addEventListener("click", (e) => {
   }
 });
 
-// 音乐文件加载失败时，按钮保持可点击但不报错
 bgm.addEventListener("error", () => {
   console.warn("bgm.mp3 未找到，上传音乐文件后即可播放");
 });
+
+/* =========================================================
+   9. 内容页：单图 + 图上大文本框
+   ========================================================= */
+(function contentPage(){
+  const img = document.getElementById("contentImg");
+  const placeholder = document.getElementById("imgPlaceholder");
+  const overlayText = document.getElementById("overlayText");
+  if (!img || !overlayText) return;
+
+  function syncPlaceholder(){
+    const src = img.getAttribute("src");
+    if (src && src.trim() !== "") {
+      if (placeholder) placeholder.style.display = "none";
+      img.style.display = "block";
+    } else {
+      if (placeholder) placeholder.style.display = "flex";
+      img.style.display = "none";
+    }
+  }
+  syncPlaceholder();
+  img.addEventListener("load", syncPlaceholder);
+  img.addEventListener("error", syncPlaceholder);
+
+  // 图上文本自动保存
+  const OVERLAY_KEY = "xingxing_overlay_text_v2";
+  try {
+    const savedO = localStorage.getItem(OVERLAY_KEY);
+    if (savedO) overlayText.value = savedO;
+  } catch(e) {}
+  overlayText.addEventListener("input", () => {
+    try { localStorage.setItem(OVERLAY_KEY, overlayText.value); } catch(e) {}
+  });
+})();
 </script>
 </body>
 </html>
