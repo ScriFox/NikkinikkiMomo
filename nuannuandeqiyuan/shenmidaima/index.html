@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MomoError:love for nikki</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  background: linear-gradient(135deg, #c7f2e1 0%, #d6f7e8 70%, #fff9cc 100%);
+  font-family: "Courier New", monospace;
+}
+.stage-box {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  place-items: start center;
+  padding-top: 12vh;
+}
+#stage {
+  white-space: pre;
+  font-family: monospace;
+  line-height: 1;
+  color: #ff88aa;
+  font-size: clamp(10px, 2.2vw, 40px);
+}
+</style>
+</head>
+<body>
+<div class="stage-box">
+  <pre id="stage"></pre>
+</div>
+<script>
+const stageDom = document.getElementById('stage');
+const m = "(*^" + String.fromCharCode(0x25bd) + "^*)" + String.fromCharCode(0x30ce) + "Nikki" + String.fromCharCode(0x2606);
+const ks = [];
+for (let i = 0; i <= 7; i++) ks.push(0.16 + i * 0.09);
+ks.push(0.7, 0.79, 0.7, 0.79);
+
+let n = 0;
+let frameIdx = 0;
+
+function render(kVal) {
+  const r = [];
+  for (let y = 15; y >= -13; y--) {
+    let line = "";
+    for (let x = -30; x <= 29; x++) {
+      const a = x * 0.05 / kVal;
+      const b = y * 0.1 / kVal;
+      const c = a * a + b * b - 1;
+      if (c * c * c <= a * a * b * b * b) {
+        line += "NIKKI"[(x + 60 + y) % 5];
+      } else {
+        line += " ";
+      }
+    }
+    r.push(line);
+  }
+  ++n;
+  if (n === 12) {
+    for (let i = 11; i <= 13; i++) {
+      r[i] = r[i].substring(0, 20) + " ".repeat(21) + r[i].substring(41);
+    }
+    r[12] = r[12].substring(0, 22) + m + r[12].substring(39);
+  }
+  return r.join("\n");
+}
+
+function loop() {
+  const k = ks[frameIdx];
+  stageDom.textContent = render(k);
+  frameIdx++;
+  // 12 帧全部播完就停止，不再循环
+  if (frameIdx < ks.length) {
+    setTimeout(loop, 180);
+  }
+}
+loop();
+</script>
+</body>
+</html>
