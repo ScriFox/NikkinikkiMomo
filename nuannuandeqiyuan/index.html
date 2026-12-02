@@ -17,6 +17,10 @@
   --sky:#4FB0D8;
   --lav:#A57CFF;
   --gold:#D4B896;
+  --yellow:#FFE08A;
+  --orange:#FFB07A;
+  --mint:#6FE0C8;
+  --cyan:#7ED8F0;
   --line:rgba(242,109,154,.2);
   --font-main:'Zen Maru Gothic','PingFang SC','Microsoft YaHei',sans-serif;
   --font-title:'M PLUS Rounded 1c','Zen Maru Gothic','PingFang SC',sans-serif;
@@ -25,7 +29,7 @@
 html,body{
   width:100%;height:100%;
   overflow:hidden;
-  background:#FDF6F0;
+  background:#FFFCF8;
   color:var(--ink);
   font-family:var(--font-main);
   cursor:none;
@@ -37,45 +41,120 @@ a,button,input,textarea{cursor:none;}
 #crystal-bg{
   position:fixed;inset:0;z-index:0;pointer-events:none;
   background:
-    conic-gradient(from 30deg at 20% 30%, rgba(251,208,223,.5) 0deg 60deg, rgba(200,232,245,.45) 60deg 120deg, rgba(165,124,255,.35) 120deg 200deg, rgba(111,224,200,.3) 200deg 280deg, rgba(212,184,150,.3) 280deg 360deg),
-    conic-gradient(from 200deg at 80% 70%, rgba(200,232,245,.4) 0deg 70deg, rgba(251,208,223,.5) 70deg 150deg, rgba(165,124,255,.3) 150deg 240deg, rgba(111,224,200,.25) 240deg 330deg, rgba(212,184,150,.3) 330deg 360deg),
-    conic-gradient(from 120deg at 50% 50%, rgba(251,208,223,.3) 0deg 90deg, rgba(200,232,245,.35) 90deg 180deg, rgba(165,124,255,.25) 180deg 270deg, rgba(111,224,200,.2) 270deg 360deg),
-    linear-gradient(160deg, #FFF8F2 0%, #FDF0F5 40%, #F0EEFF 70%, #EDF8F5 100%);
+    conic-gradient(from 20deg at 18% 26%, rgba(251,208,223,.45) 0deg 45deg, rgba(255,224,138,.4) 45deg 90deg, rgba(255,176,122,.35) 90deg 140deg, rgba(165,124,255,.35) 140deg 200deg, rgba(126,216,240,.35) 200deg 260deg, rgba(111,224,200,.3) 260deg 320deg, rgba(251,208,223,.4) 320deg 360deg),
+    conic-gradient(from 160deg at 82% 68%, rgba(255,224,138,.4) 0deg 55deg, rgba(251,208,223,.45) 55deg 110deg, rgba(165,124,255,.3) 110deg 170deg, rgba(111,224,200,.35) 170deg 230deg, rgba(126,216,240,.3) 230deg 290deg, rgba(255,176,122,.3) 290deg 360deg),
+    conic-gradient(from 100deg at 50% 50%, rgba(251,208,223,.3) 0deg 60deg, rgba(165,124,255,.3) 60deg 120deg, rgba(126,216,240,.35) 120deg 180deg, rgba(255,224,138,.35) 180deg 240deg, rgba(111,224,200,.3) 240deg 300deg, rgba(255,176,122,.3) 300deg 360deg),
+    conic-gradient(from 280deg at 30% 80%, rgba(255,176,122,.3) 0deg 70deg, rgba(126,216,240,.3) 70deg 140deg, rgba(251,208,223,.4) 140deg 210deg, rgba(165,124,255,.35) 210deg 280deg, rgba(255,224,138,.3) 280deg 360deg),
+    linear-gradient(150deg, #FFFCFA 0%, #FFF5F2 25%, #F8F2FF 50%, #F2FEFF 75%, #FFFCF2 100%);
   background-blend-mode: overlay, soft-light, normal, normal;
-  filter: blur(0.5px);
-  animation: crystalShift 24s ease-in-out infinite alternate;
+  filter: blur(0.3px);
+  animation: crystalShift 20s ease-in-out infinite alternate;
 }
 @keyframes crystalShift{
-  0%{transform:scale(1) rotate(0deg);filter:blur(.5px) hue-rotate(0deg);}
-  50%{transform:scale(1.06) rotate(1.5deg);filter:blur(1px) hue-rotate(8deg);}
-  100%{transform:scale(1) rotate(0deg);filter:blur(.5px) hue-rotate(0deg);}
+  0%{transform:scale(1) rotate(0deg);filter:blur(.3px) hue-rotate(0deg);}
+  50%{transform:scale(1.05) rotate(1.2deg);filter:blur(.8px) hue-rotate(6deg);}
+  100%{transform:scale(1) rotate(0deg);filter:blur(.3px) hue-rotate(0deg);}
 }
 #crystal-bg::after{
   content:"";position:absolute;inset:0;
   background-image:
-    radial-gradient(circle at 12% 18%, rgba(255,255,255,.9) 0 1.2px, transparent 2px),
-    radial-gradient(circle at 34% 72%, rgba(255,255,255,.8) 0 1px, transparent 1.8px),
-    radial-gradient(circle at 67% 28%, rgba(255,255,255,.85) 0 1.4px, transparent 2.2px),
-    radial-gradient(circle at 82% 84%, rgba(255,255,255,.7) 0 1px, transparent 1.8px),
-    radial-gradient(circle at 48% 48%, rgba(255,255,255,.8) 0 1.1px, transparent 2px);
+    radial-gradient(circle at 8% 15%, rgba(255,255,255,.95) 0 1.4px, transparent 2.4px),
+    radial-gradient(circle at 30% 70%, rgba(255,255,255,.9) 0 1.2px, transparent 2.2px),
+    radial-gradient(circle at 65% 25%, rgba(255,255,255,.95) 0 1.6px, transparent 2.6px),
+    radial-gradient(circle at 85% 80%, rgba(255,255,255,.85) 0 1.2px, transparent 2.2px),
+    radial-gradient(circle at 45% 45%, rgba(255,255,255,.9) 0 1.3px, transparent 2.4px),
+    radial-gradient(circle at 92% 10%, rgba(255,255,255,.9) 0 1.1px, transparent 2.1px),
+    radial-gradient(circle at 18% 88%, rgba(255,255,255,.9) 0 1.2px, transparent 2.2px);
   background-size:100% 100%;
-  animation: sparkleBlink 5s ease-in-out infinite alternate;
+  animation: sparkleBlink 4s ease-in-out infinite alternate;
   mix-blend-mode: screen;
 }
-@keyframes sparkleBlink{0%{opacity:.3;}50%{opacity:.9;}100%{opacity:.4;}}
+@keyframes sparkleBlink{0%{opacity:.4;}50%{opacity:1;}100%{opacity:.5;}}
 
 #color-mist{
   position:fixed;inset:0;z-index:0;pointer-events:none;
   background:
-    radial-gradient(ellipse 60% 40% at 30% 20%, rgba(251,208,223,.35), transparent),
-    radial-gradient(ellipse 50% 40% at 80% 50%, rgba(200,232,245,.3), transparent),
-    radial-gradient(ellipse 50% 40% at 50% 90%, rgba(165,124,255,.2), transparent);
-  animation: mistFlow 18s ease-in-out infinite alternate;
+    radial-gradient(ellipse 60% 40% at 25% 20%, rgba(251,208,223,.35), transparent),
+    radial-gradient(ellipse 50% 40% at 80% 45%, rgba(255,224,138,.3), transparent),
+    radial-gradient(ellipse 50% 40% at 60% 85%, rgba(165,124,255,.25), transparent),
+    radial-gradient(ellipse 40% 30% at 15% 75%, rgba(126,216,240,.25), transparent);
+  animation: mistFlow 16s ease-in-out infinite alternate;
   mix-blend-mode: soft-light;
 }
-@keyframes mistFlow{0%{transform:translate(0,0) scale(1);}100%{transform:translate(2%,-2%) scale(1.08);}}
+@keyframes mistFlow{0%{transform:translate(0,0) scale(1);}100%{transform:translate(2%,-2%) scale(1.06);}}
 
-/* ==================== 视频光标（桌面） ==================== */
+/* ==================== 开场门（纯图片环绕） ==================== */
+#gate{
+  position:fixed;inset:0;z-index:10000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:
+    radial-gradient(circle at 40% 35%, rgba(251,208,223,.6), transparent 55%),
+    radial-gradient(circle at 70% 65%, rgba(255,224,138,.5), transparent 50%),
+    radial-gradient(circle at 20% 80%, rgba(165,124,255,.4), transparent 55%),
+    linear-gradient(150deg, #FFFCFA 0%, #FFF0F6 35%, #F3EEFF 65%, #FFF8E8 100%);
+  transition:opacity 1s ease,visibility 1s;
+}
+#gate.hidden{opacity:0;visibility:hidden;}
+
+.gate-circle-wrap{
+  position:relative;width:360px;height:360px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:none;
+}
+/* 中心图片位置 */
+.gate-center-img{
+  width:160px;height:160px;
+  border-radius:50%;
+  object-fit:contain;
+  background:rgba(255,255,255,.35);
+  box-shadow:0 0 40px rgba(255,224,138,.5), 0 0 80px rgba(242,109,154,.3);
+  z-index:2;
+  animation:centerBreath 3.2s ease-in-out infinite;
+  transform: scale(1.3);    /* 新增这行，放大中间图案。觉得不够大就改 1.5 */
+}
+@keyframes centerBreath{
+  0%,100%{transform:scale(1);box-shadow:0 0 30px rgba(255,224,138,.4);}
+  50%{transform:scale(1.05);box-shadow:0 0 60px rgba(255,224,138,.8), 0 0 100px rgba(242,109,154,.4);}
+}
+/* 环绕元素容器 */
+.orbit{
+  position:absolute;inset:0;
+  animation:orbitSpin 5s linear infinite;
+  pointer-events:none;
+}
+@keyframes orbitSpin{to{transform:rotate(360deg);}}
+/* 单个环绕图片位置 */
+.orbit-img{
+  position:absolute;
+  width:70px;height:70px;
+  border-radius:18px;
+  object-fit:cover;
+  top:50%;left:50%;
+  transform-origin:0 0;
+  animation:orbitSpin 5s linear infinite reverse;
+}
+/* 5个环绕位置，用 transform 定位在圆周上 */
+.orbit-img:nth-child(1){transform:rotate(0deg) translate(160px) rotate(0deg);}
+.orbit-img:nth-child(2){transform:rotate(72deg) translate(160px) rotate(-72deg);}
+.orbit-img:nth-child(3){transform:rotate(144deg) translate(160px) rotate(-144deg);}
+.orbit-img:nth-child(4){transform:rotate(216deg) translate(160px) rotate(-216deg);}
+.orbit-img:nth-child(5){transform:rotate(288deg) translate(160px) rotate(-288deg);}
+
+.gate-hint{
+  position: relative;         /* 先给个相对定位 */
+  top: -30px;                 /* 负数就是往上提，改这里的数字，-50px不行就 -100px，肯定能动 */
+  font-family:var(--font-title);
+  font-size:15px;
+  letter-spacing:.5em;
+  text-indent:.5em;
+  color:var(--pink);
+  opacity:.8;
+  animation: hintBreath 2.6s ease-in-out infinite;
+  text-shadow:0 0 16px rgba(242,109,154,.5);
+}
+@keyframes hintBreath{0%,100%{opacity:.4;}50%{opacity:.9;}}
+
+/* ==================== 光标 ==================== */
 #cursorVideo{
   position:fixed;left:0;top:0;
   width:48px;height:48px;
@@ -90,13 +169,12 @@ a,button,input,textarea{cursor:none;}
 #cursorVideo.hover{transform:translate(-50%,-50%) scale(1.25);opacity:1;}
 #cursorVideo.pressed{transform:translate(-50%,-50%) scale(.88);}
 
-/* ==================== 移动端光标 ==================== */
 #cursorDot{
   position:fixed;left:0;top:0;
   width:20px;height:20px;
   border-radius:50%;
-  background:radial-gradient(circle, #fff 0%, #FBD0DF 35%, #F26D9A 70%, transparent 100%);
-  box-shadow:0 0 12px #F26D9A, 0 0 24px #FBD0DF;
+  background:radial-gradient(circle, #fff 0%, #FFE08A 35%, #F26D9A 70%, transparent 100%);
+  box-shadow:0 0 12px #F26D9A, 0 0 24px #FFE08A;
   pointer-events:none;
   z-index:9999;
   transform:translate(-50%,-50%);
@@ -110,11 +188,11 @@ a,button,input,textarea{cursor:none;}
   #cursorDot{display:block;}
 }
 
-/* ==================== 音乐开关（右上角） ==================== */
+/* ==================== 音乐开关 ==================== */
 #musicBtn{
   position:fixed;right:22px;top:22px;z-index:9000;
   width:34px;height:34px;border-radius:50%;
-  background:rgba(255,253,249,.7);border:1px solid var(--line);
+  background:rgba(255,253,249,.75);border:1px solid var(--line);
   color:var(--pink);font-size:18px;line-height:1;
   display:flex;align-items:center;justify-content:center;
   backdrop-filter:blur(8px);
@@ -170,7 +248,7 @@ a,button,input,textarea{cursor:none;}
   color:var(--sky);
   line-height:1.3;font-weight:700;
   animation:titleFloat 6s ease-in-out infinite;
-  text-shadow:0 0 30px rgba(200,232,245,.5);
+  text-shadow:0 0 30px rgba(255,224,138,.6);
 }
 @keyframes titleFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
 #hero .title-en{
@@ -189,18 +267,22 @@ a,button,input,textarea{cursor:none;}
 }
 @keyframes blink{50%{opacity:0;}}
 #hero .hint{
-  margin-top:72px;font-size:12px;
-  color:var(--ink-soft);letter-spacing:.2em;
+  margin-top:72px;font-size:13px;
+  color:var(--ink-soft);letter-spacing:.12em;
+  line-height:2.6;
   animation:hintBreath 3s ease-in-out infinite;
 }
-@keyframes hintBreath{0%,100%{opacity:.4;}50%{opacity:.9;}}
+#hero .hint .sub-hint{
+  font-size:11px;
+  opacity:.6;
+}
 
 /* ==================== 通用章节 ==================== */
 .sec-title{
   font-family:var(--font-title);font-size:clamp(24px,3.5vw,34px);
   text-align:center;letter-spacing:.2em;text-indent:.2em;
   color:var(--sky);margin-bottom:12px;font-weight:700;
-  text-shadow:0 0 20px rgba(200,232,245,.6);
+  text-shadow:0 0 20px rgba(255,224,138,.6);
 }
 .sec-sub{
   text-align:center;color:var(--ink-soft);
@@ -208,8 +290,158 @@ a,button,input,textarea{cursor:none;}
 }
 .divider{
   width:48px;height:1px;margin:0 auto 36px;
-  background:linear-gradient(90deg,transparent,var(--gold),transparent);
-  opacity:.6;
+  background:linear-gradient(90deg,transparent,var(--pink),var(--yellow),var(--lav),transparent);
+  opacity:.7;
+}
+
+/* ==================== 内容页通用 ==================== */
+#contentPage .content-wrap,
+#videoPage1 .content-wrap,
+#videoPage2 .content-wrap{
+  width:min(760px,92vw);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin-top:-16px;
+}
+.content-image-card{
+  position:relative;
+  width:min(640px,92vw);
+  aspect-ratio:3200 / 2136;
+  border-radius:22px;
+  overflow:hidden;
+  border:none;
+  background:transparent;
+  backdrop-filter:none;
+  box-shadow:none;
+}
+.content-image-card img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+.content-image-card video{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:contain;
+  background:rgba(255,255,255,.12);
+  border-radius:22px;
+}
+.content-image-card .img-placeholder{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px;
+  color:var(--ink-soft);font-size:13px;letter-spacing:.1em;
+  pointer-events:none;
+}
+.content-image-card .img-placeholder .icon{
+  font-size:32px;color:var(--pink);opacity:.6;
+}
+
+/* 默认图上文本框 */
+.text-overlay{
+  position:absolute;
+  inset:8%;
+  width:auto;
+  height:auto;
+  resize:none;
+  border-radius:16px;
+  border:1px solid transparent;
+  background:transparent;
+  backdrop-filter:none;
+  padding:14px 16px;
+  font-family:var(--font-main);
+  font-size:13px;
+  line-height:1.8;
+  color:var(--ink);
+  outline:none;
+  letter-spacing:.03em;
+  box-shadow:none;
+  transition:background .25s, border-color .25s, box-shadow .25s;
+  overflow-y:auto;
+}
+.text-overlay:focus{
+  background:rgba(255,253,249,.4);
+  border-color:var(--pink);
+  box-shadow:0 0 0 3px rgba(242,109,154,.15);
+}
+.text-overlay::placeholder{color:var(--ink-soft);opacity:.6;}
+
+/* 视频页的文本框（覆盖默认） */
+#videoPage1 .text-overlay,
+#videoPage2 .text-overlay{
+  inset:8%;
+}
+
+/* 图片页专属：黄色区域限定 + 滚动条 */
+#contentPage .text-overlay-yellow{
+  position:absolute;
+  /* 位置控制：left/right控制左右宽度，top/bottom控制上下高度和位置 */
+  left:22%;
+  right:22%;
+  top:33%;      /* 从30%改到45%，整体下移 */
+  bottom:25%;   /* 从30%改到20%，高度拉窄 */
+  
+  width:auto;height:auto;
+  resize:none;
+  border-radius:9px;
+  border:none;                  /* 去掉边框，更干净 */
+  background:transparent;       /* 背景变全透明 */
+  backdrop-filter:none;         /* 去掉磨砂模糊 */
+  padding:10px 12px;
+  font-family:var(--font-main);
+  font-size:13px;               /* 字稍微放大一点，方便看清 */
+  line-height:1.7;
+  color:var(--ink);
+  outline:none;
+  letter-spacing:.02em;
+  box-shadow:none;              /* 去掉阴影 */
+  overflow-y:auto;              /* 保持内部滚动条 */
+  z-index:4;
+}
+/* 鼠标点进去的时候，才给一点点微弱的背景，防止看不清字 */
+#contentPage .text-overlay-yellow:focus{
+  background:rgba(255,253,249,.25);
+}
+#contentPage .text-overlay-yellow::-webkit-scrollbar{width:5px;}
+#contentPage .text-overlay-yellow::-webkit-scrollbar-track{background:transparent;}
+#contentPage .text-overlay-yellow::-webkit-scrollbar-thumb{background:rgba(242,109,154,.4);border-radius:3px;}
+#contentPage .text-overlay-yellow::-webkit-scrollbar{width:5px;}
+#contentPage .text-overlay-yellow::-webkit-scrollbar-track{background:transparent;}
+#contentPage .text-overlay-yellow::-webkit-scrollbar-thumb{background:var(--pink-soft);border-radius:3px;}
+
+/* 图片右上角按钮 */
+.code-btn{
+  position:absolute;
+  right:5%;top:3%;
+  z-index:5;
+  padding:4px 8px;                   /* 缩小内边距 */
+  border-radius:0;                   /* 去掉圆角 */
+  border:none;                       /* 去掉边框 */
+  background:transparent;            /* 背景透明 */
+  backdrop-filter:none;              /* 去掉模糊 */
+  box-shadow:none;                   /* 去掉阴影 */
+  color:#FFFFFF;                   /* 换成大喵褐色 */
+  font-family:var(--font-main);
+  font-size:15px;
+  letter-spacing:.08em;
+  text-decoration:underline;         /* 加下划线 */
+  text-underline-offset:3px;         /* 下划线往下挪一点，好看些 */
+  transition:opacity .2s;            /* 悬停效果换成透明度变化 */
+}
+.code-btn:hover{
+  opacity:0.7;                       /* 悬停时变暗一点 */
+  transform:none;                    /* 去掉之前的缩放 */
+}
+.code-btn:hover{background:#fff;transform:scale(1.05);}
+
+@media (max-width:600px){
+  .content-image-card{width:min(340px,88vw);}
+  .text-overlay{font-size:12px;padding:10px 12px;}
+  #contentPage .text-overlay-yellow{font-size:11px;padding:8px 10px;}
+  .code-btn{font-size:10px;padding:4px 10px;right:8px;top:8px;}
 }
 
 /* ==================== 许愿区 ==================== */
@@ -217,7 +449,7 @@ a,button,input,textarea{cursor:none;}
 #wishInput{
   flex:1;min-width:200px;
   padding:14px 24px;border-radius:999px;
-  background:rgba(255,253,249,.6);
+  background:rgba(255,253,249,.7);
   backdrop-filter:blur(10px);
   border:1px solid var(--line);
   color:var(--ink);font-size:15px;outline:none;
@@ -229,7 +461,7 @@ a,button,input,textarea{cursor:none;}
 #wishInput::placeholder{color:var(--ink-soft);opacity:.6;}
 #wishBtn{
   padding:14px 32px;border-radius:999px;border:none;
-  background:linear-gradient(135deg,var(--pink),var(--lav));
+  background:linear-gradient(135deg,var(--pink),var(--yellow),var(--lav));
   color:#fff;font-size:14px;font-weight:500;letter-spacing:.1em;
   box-shadow:0 4px 20px rgba(242,109,154,.3);
   transition:transform .2s,box-shadow .2s;
@@ -292,7 +524,7 @@ a,button,input,textarea{cursor:none;}
   position:absolute;top:-16px;left:50%;transform:translateX(-50%);
   width:10px;height:16px;
   border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
-  background:radial-gradient(circle at 50% 70%,#fff 0%,#FBD0DF 40%,var(--pink) 90%);
+  background:radial-gradient(circle at 50% 70%,#fff 0%,#FFE08A 40%,var(--pink) 90%);
   opacity:0;transition:opacity .4s;
   animation:flicker .3s ease-in-out infinite alternate;
 }
@@ -304,7 +536,7 @@ a,button,input,textarea{cursor:none;}
 .candle .glow{
   position:absolute;top:-28px;left:50%;transform:translateX(-50%);
   width:48px;height:48px;border-radius:50%;
-  background:radial-gradient(circle,rgba(242,109,154,.2),transparent 70%);
+  background:radial-gradient(circle,rgba(255,224,138,.3),transparent 70%);
   opacity:0;transition:opacity .4s;
 }
 .candle.lit .glow{opacity:1;}
@@ -312,7 +544,7 @@ a,button,input,textarea{cursor:none;}
 #blowArea{display:none;flex-direction:column;align-items:center;gap:14px;}
 #blowBtn{
   padding:12px 40px;border-radius:999px;border:1px solid var(--line);
-  background:rgba(255,253,249,.6);color:var(--sky);
+  background:rgba(255,253,249,.7);color:var(--sky);
   font-size:13px;font-weight:500;letter-spacing:.1em;
   box-shadow:0 4px 20px rgba(74,63,68,.04);
   user-select:none;-webkit-user-select:none;
@@ -321,7 +553,7 @@ a,button,input,textarea{cursor:none;}
 }
 #blowBtn.holding{background:rgba(79,176,216,.1);transform:scale(.97);}
 #blowBar{width:200px;height:4px;border-radius:2px;background:rgba(74,63,68,.06);overflow:hidden;}
-#blowFill{height:100%;width:0%;border-radius:2px;background:linear-gradient(90deg,var(--sky),var(--pink));transition:width .1s linear;}
+#blowFill{height:100%;width:0%;border-radius:2px;background:linear-gradient(90deg,var(--lav),var(--pink),var(--yellow));transition:width .1s linear;}
 
 /* ==================== 回忆卡片 ==================== */
 .cards{
@@ -330,17 +562,17 @@ a,button,input,textarea{cursor:none;}
 }
 .mem-card{
   position:relative;height:260px;border-radius:20px;overflow:hidden;
-  background:rgba(255,253,249,.45);
+  background:rgba(255,253,249,.55);
   backdrop-filter:blur(16px) saturate(1.3);
-  border:1px solid rgba(255,255,255,.7);
-  box-shadow:0 8px 32px rgba(74,63,68,.06), inset 0 1px 0 rgba(255,255,255,.8);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 8px 32px rgba(74,63,68,.06), inset 0 1px 0 rgba(255,255,255,.85);
   transform-style:preserve-3d;
   transition:transform .15s ease-out,box-shadow .3s;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
 }
 .mem-card::before{
   content:"";position:absolute;inset:0;
-  background:conic-gradient(from 45deg at 30% 30%, rgba(251,208,223,.15) 0deg 90deg, rgba(200,232,245,.12) 90deg 180deg, rgba(165,124,255,.1) 180deg 270deg, rgba(111,224,200,.1) 270deg 360deg);
+  background:conic-gradient(from 45deg at 30% 30%, rgba(251,208,223,.15) 0deg 90deg, rgba(255,224,138,.12) 90deg 180deg, rgba(165,124,255,.1) 180deg 270deg, rgba(111,224,200,.1) 270deg 360deg);
   pointer-events:none;opacity:.8;
 }
 .mem-card:hover{box-shadow:0 16px 48px rgba(242,109,154,.12), inset 0 1px 0 rgba(255,255,255,.9);}
@@ -349,87 +581,8 @@ a,button,input,textarea{cursor:none;}
 .mem-card .mem-tag{
   position:absolute;top:14px;left:14px;
   font-size:10px;letter-spacing:.12em;color:var(--pink);
-  background:rgba(255,255,255,.7);border:1px solid var(--line);
+  background:rgba(255,255,255,.75);border:1px solid var(--line);
   border-radius:999px;padding:3px 12px;
-}
-
-/* ==================== 内容页：单图 + 图上大文本框 ==================== */
-#contentPage .content-wrap{
-  width:min(760px,92vw);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  /* 标题和图片之间收紧，去掉 sec-sub 后靠 margin-top 控制 */
-  margin-top:-16px;
-}
-
-/* 单图卡片：比之前大，接近回忆卡片宽度 */
-.content-image-card{
-  position:relative;
-  width:min(640px,88vw);
-  aspect-ratio:3200 / 2136;       /* 更大的图片框 */
-  border-radius:22px;
-  overflow:hidden;
-  border:none;
-  background:transparent;
-  backdrop-filter:none;
-  box-shadow:none;
-}
-/* 图片铺满 */
-.content-image-card img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-/* 没图时占位 */
-.content-image-card .img-placeholder{
-  position:absolute;inset:0;
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:8px;
-  color:var(--ink-soft);font-size:13px;letter-spacing:.1em;
-  pointer-events:none;
-}
-.content-image-card .img-placeholder .icon{
-  font-size:32px;color:var(--pink);opacity:.6;
-}
-
-/* 图上文本框：占图片内部缩小一圈的大小，不是小长条 */
-.text-overlay{
-  position:absolute;
-  inset:8%;
-  width:auto;
-  height:auto;
-  resize:none;
-  border-radius:16px;
-  border:1px solid transparent;
-  background:transparent;
-  backdrop-filter:none;
-  padding:14px 16px;
-  font-family:var(--font-main);
-  font-size:13px;
-  line-height:1.8;
-  color:var(--ink);
-  outline:none;
-  letter-spacing:.03em;
-  box-shadow:none;
-  transition:background .25s, border-color .25s, box-shadow .25s;
-}
-.text-overlay:focus{
-  background:rgba(255,253,249,.4);
-  border-color:var(--pink);
-  box-shadow:0 0 0 3px rgba(242,109,154,.15);
-}
-.text-overlay:focus{
-  background:rgba(255,253,249,.85);
-  border-color:var(--pink);
-  box-shadow:0 0 0 3px rgba(242,109,154,.15), 0 6px 24px rgba(74,63,68,.1);
-}
-.text-overlay::placeholder{color:var(--ink-soft);opacity:.6;}
-
-@media (max-width:600px){
-  .content-image-card{width:min(340px,88vw);}
-  .text-overlay{font-size:12px;padding:10px 12px;}
 }
 
 /* ==================== 祝福弹窗 ==================== */
@@ -490,11 +643,37 @@ a,button,input,textarea{cursor:none;}
 @media (max-width:600px){
   .cake{transform:scale(.85);}
   #pageDots{right:12px;gap:8px;}
+  .gate-circle-wrap{width:260px;height:260px;}
+  .gate-center-img{width:110px;height:110px;}
+  .orbit-img{width:50px;height:50px;border-radius:12px;}
+  .orbit-img:nth-child(1){transform:rotate(0deg) translate(110px) rotate(0deg);}
+  .orbit-img:nth-child(2){transform:rotate(72deg) translate(110px) rotate(-72deg);}
+  .orbit-img:nth-child(3){transform:rotate(144deg) translate(110px) rotate(-144deg);}
+  .orbit-img:nth-child(4){transform:rotate(216deg) translate(110px) rotate(-216deg);}
+  .orbit-img:nth-child(5){transform:rotate(288deg) translate(110px) rotate(-288deg);}
 }
 </style>
 <base target="_blank">
 </head>
 <body>
+
+<!-- 开场门：纯图片环绕 -->
+<div id="gate">
+  <div class="gate-circle-wrap" id="enterBtn" title="敲敲大喵">
+    <!-- 中心图片位置 -->
+    <img src="蛋糕暖喵透明底领结改色.png" alt="" class="gate-center-img" id="gateCenterImg">
+    
+    <!-- 环绕的 5 个图片位置（把 src 换成你的图） -->
+    <div class="orbit">
+      <img src="西西亚新鲜小暖无背景透明底.png" alt="" class="orbit-img">
+      <img src="大喵的肥肥嘴努子透明底.png" alt="" class="orbit-img">
+      <img src="五花肉星星眼小咪透明底.png" alt="" class="orbit-img">
+      <img src="礼帽小暖透明底.webp" alt="" class="orbit-img">
+      <img src="五花肉真香透明底.webp" alt="" class="orbit-img">
+    </div>
+  </div>
+  <div class="gate-hint">敲 大 喵 脑 袋 进 入</div>
+</div>
 
 <!-- 晶格底层 -->
 <div id="crystal-bg"></div>
@@ -531,16 +710,91 @@ a,button,input,textarea{cursor:none;}
 <!-- ==================== 翻页舞台 ==================== -->
 <div id="stage">
 
-  <!-- 第 1 页：Hero -->
+  <!-- 第 1 页：首页 -->
   <div class="page active" data-page="0">
     <h1 class="big-title" id="hero">星星的祈愿</h1>
     <div class="title-en">WISHES OF XINGXING</div>
     <div id="typewriter"><span id="typeText"></span><span class="caret"></span></div>
-    <div class="hint">向下滑动 · 轻触屏幕放烟花</div>
+    <div class="hint">
+      向下滑动↓ 轻触屏幕，绽放烟花<br>
+      <span class="sub-hint">PS：这个网站有9页，如果遇到阻塞，请使劲往下滑</span>
+    </div>
   </div>
 
-  <!-- 第 2 页：许愿 -->
-  <div class="page" data-page="1">
+  <!-- 第 2 页：视频 1 -->
+  <div class="page" data-page="1" id="videoPage1">
+    <h2 class="sec-title">康康大喵的乱七八糟文件夹</h2>
+    <div class="divider" style="margin-bottom:20px;"></div>
+    <div class="content-wrap">
+      <div class="content-image-card">
+        <video id="vid1" src="咦鼠么意思.mp4" controls playsinline preload="metadata"></video>
+        <textarea class="text-overlay" id="overlayText1" maxlength="200" placeholder="在图上写一点…"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- 第 3 页：视频 2 -->
+  <div class="page" data-page="2" id="videoPage2">
+    <h2 class="sec-title">再留一段视频</h2>
+    <div class="divider" style="margin-bottom:20px;"></div>
+    <div class="content-wrap">
+      <div class="content-image-card">
+        <div class="video-placeholder">
+          <span class="icon">▶</span>
+          <span>视频位置</span>
+        </div>
+        <textarea class="text-overlay" id="overlayText2" maxlength="200" placeholder="在图上写一点…"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- 第 4 页：图片 + 黄色区域文本框 + 按钮 -->
+  <div class="page" data-page="3" id="contentPage">
+    <h2 class="sec-title">大喵的照片</h2>
+    <div class="divider" style="margin-bottom:20px;"></div>
+    <div class="content-wrap">
+      <div class="content-image-card">
+        <img src="神秘代码.png" alt="" id="contentImg">
+        <div class="img-placeholder" id="imgPlaceholder">
+          <span class="icon">🖼</span>
+          <span>图片位置</span>
+        </div>
+        
+        <!-- 黄色区域文本框（带滚动条） -->
+        <textarea class="text-overlay-yellow" id="overlayText" maxlength="500">
+# MomoError:love for nikki (Run in PowerShell)
+$m = "(*^" + [char]0x25bd + "^*)" + [char]0x30ce + "Nikki" + [char]0x2606
+$ks = (0..7 | % { .16 + $_ * .09 }) + .7, .79, .7, .79
+cls; $n = 0
+foreach ($k in $ks) {
+    $r = foreach ($y in 15..-13) {
+        -join (-30..29 | % {
+            $a = $_ * .05 / $k; $b = $y * .1 / $k
+            $c = $a * $a + $b * $b - 1
+            if ($c * $c * $c -le $a * $a * $b * $b * $b) {
+                "NIKKI"[($_ + 60 + $y) % 5]
+            } else { ' ' }
+        })
+    }
+    if (++$n -eq 12) {
+        foreach ($i in 11..13) {
+            $r[$i] = $r[$i].Remove(20, 21).Insert(20, ' ' * 21)
+        }
+        $r[12] = $r[12].Remove(22, 17).Insert(22, $m)
+    }
+    [Console]::SetCursorPosition(0, 0); Write-Host ($r -join "`n")
+    sleep -m 180
+}
+        </textarea>
+        
+        <!-- 右上角按钮 -->
+        <a class="code-btn" href="#https://scrifox.github.io/NikkinikkiMomo/nuannuandeqiyuan/shenmidaima" target="_blank">查看大喵的神秘代码→</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 第 5 页：许愿 -->
+  <div class="page" data-page="4">
     <h2 class="sec-title">许下心愿</h2>
     <p class="sec-sub">把愿望告诉星星，它会替你保密</p>
     <div class="divider"></div>
@@ -551,8 +805,8 @@ a,button,input,textarea{cursor:none;}
     <p id="wishCount">今夜已有 <b id="wishNum">0</b> 个愿望升上星空</p>
   </div>
 
-  <!-- 第 3 页：蛋糕 -->
-  <div class="page" data-page="2">
+  <!-- 第 6 页：蛋糕 -->
+  <div class="page" data-page="5">
     <h2 class="sec-title">生日快乐</h2>
     <p class="sec-sub">点上蜡烛，许个愿，然后轻轻吹灭</p>
     <div class="divider"></div>
@@ -579,8 +833,8 @@ a,button,input,textarea{cursor:none;}
     </div>
   </div>
 
-  <!-- 第 4 页：回忆 -->
-  <div class="page" data-page="3">
+  <!-- 第 7 页：回忆 -->
+  <div class="page" data-page="6">
     <h2 class="sec-title">闪闪发光的回忆</h2>
     <p class="sec-sub">把照片放进卡片里，每一张都会和星星一样亮</p>
     <div class="divider"></div>
@@ -603,28 +857,8 @@ a,button,input,textarea{cursor:none;}
     </div>
   </div>
 
-  <!-- 第 5 页：单图 + 图上大文本框 -->
-  <div class="page" data-page="4" id="contentPage">
-    <h2 class="sec-title">留一张照片</h2>
-    <div class="divider" style="margin-bottom:20px;"></div>
-
-    <div class="content-wrap">
-      <!-- 单图卡片：尺寸比之前大，和标题间距收紧 -->
-      <div class="content-image-card">
-        <!-- 把 src 换成你自己的图片路径 -->
-        <img src="神秘代码.png" alt="" id="contentImg">
-        <div class="img-placeholder" id="imgPlaceholder">
-          <span class="icon">🖼</span>
-          <span>图片位置</span>
-        </div>
-        <!-- 图上文本框：inset 8% 就是“图片缩小一圈”的大小 -->
-        <textarea class="text-overlay" id="overlayText" maxlength="200" placeholder="在图上写一点…">哈哈哈</textarea>
-      </div>
-    </div>
-  </div>
-
-  <!-- 第 6 页：页脚 -->
-  <div class="page" data-page="5" id="page-footer">
+  <!-- 第 8 页：页脚 -->
+  <div class="page" data-page="7" id="page-footer">
     <span class="foot-star">✦</span>
     <p>
       愿你眼里的星光，永远明亮；<br>
@@ -641,16 +875,25 @@ a,button,input,textarea{cursor:none;}
    ========================================================= */
 const CONFIG = {
   typingLines: [
-    "你好呀，星星的孩子",
-    "想要的都拥有，得不到的都释怀。",
-    "星星，生日快乐。",
+    "你好呀，搭配师",
   ],
   blessing: "亲爱的星星：\n\n愿你的每一次许愿，都被星星听见；\n愿你的每一步前行，都有温柔相伴。\n\n生日快乐，闪闪发光的小女孩。",
   wishKey: "xingxing_wishes_v1",
 };
 
 /* =========================================================
-   1. 光标
+   1. 开场门
+   ========================================================= */
+const gate = document.getElementById("gate");
+let entered = false;
+document.getElementById("enterBtn").addEventListener("click", () => {
+  entered = true;
+  gate.classList.add("hidden");
+  launchFirework(innerWidth / 2, innerHeight * 0.35, 100);
+});
+
+/* =========================================================
+   2. 光标
    ========================================================= */
 const cursorVideo = document.getElementById("cursorVideo");
 const cursorDot = document.getElementById("cursorDot");
@@ -674,7 +917,7 @@ if (isTouch) {
 }
 
 if (!isTouch) {
-  document.querySelectorAll("button, input, .mem-card, .cake, textarea").forEach(el => {
+  document.querySelectorAll("button, input, .mem-card, .cake, textarea, #enterBtn, .code-btn").forEach(el => {
     el.addEventListener("mouseenter", () => cursorVideo.classList.add("hover"));
     el.addEventListener("mouseleave", () => cursorVideo.classList.remove("hover"));
   });
@@ -687,7 +930,7 @@ if (!isTouch) {
 }
 
 /* =========================================================
-   2. 分页翻页
+   3. 分页翻页
    ========================================================= */
 (function pager() {
   const pages = [...document.querySelectorAll(".page")];
@@ -748,6 +991,7 @@ if (!isTouch) {
   let wheelAccum = 0;
   let wheelTimer = null;
   window.addEventListener("wheel", (e) => {
+    if (!entered) return;
     if (e.target.closest("textarea")) return;
     e.preventDefault();
     if (animating) return;
@@ -765,12 +1009,14 @@ if (!isTouch) {
   let touchStartY = 0;
   let touchStartTime = 0;
   window.addEventListener("touchstart", (e) => {
-    if (e.target.closest("input, button, textarea")) return;
+    if (!entered) return;
+    if (e.target.closest("input, button, textarea, .code-btn")) return;
     touchStartY = e.touches[0].clientY;
     touchStartTime = Date.now();
   }, { passive: true });
   window.addEventListener("touchend", (e) => {
-    if (e.target.closest("input, button, textarea")) return;
+    if (!entered) return;
+    if (e.target.closest("input, button, textarea, .code-btn")) return;
     const endY = e.changedTouches[0].clientY;
     const dy = touchStartY - endY;
     const dt = Date.now() - touchStartTime;
@@ -780,6 +1026,7 @@ if (!isTouch) {
   }, { passive: true });
 
   window.addEventListener("keydown", (e) => {
+    if (!entered) return;
     if (e.target.closest("textarea, input")) return;
     if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
       e.preventDefault(); goTo(current + 1);
@@ -792,7 +1039,7 @@ if (!isTouch) {
 })();
 
 /* =========================================================
-   3. 打字机（首页）
+   4. 打字机
    ========================================================= */
 const typeText = document.getElementById("typeText");
 let typingStarted = false;
@@ -818,9 +1065,9 @@ function startTyping() {
 setTimeout(startTyping, 600);
 
 /* =========================================================
-   4. 烟花
+   5. 烟花
    ========================================================= */
-const fireworkColors = ["#F26D9A","#FBD0DF","#4FB0D8","#C8E8F5","#D4B896","#A57CFF"];
+const fireworkColors = ["#F26D9A","#FBD0DF","#FFE08A","#FFB07A","#A57CFF","#7ED8F0","#6FE0C8"];
 function launchFirework(x, y, count = 50) {
   const c = document.createElement("canvas");
   c.style.cssText = `position:fixed;left:0;top:0;z-index:8500;pointer-events:none;`;
@@ -858,12 +1105,13 @@ function launchFirework(x, y, count = 50) {
   })();
 }
 window.addEventListener("click", (e) => {
-  if (e.target.closest("button, input, textarea, #blessing")) return;
+  if (!entered) return;
+  if (e.target.closest("button, input, textarea, #blessing, #gate, .code-btn")) return;
   launchFirework(e.clientX, e.clientY);
 });
 
 /* =========================================================
-   5. 许愿
+   6. 许愿
    ========================================================= */
 const wishInput = document.getElementById("wishInput");
 const wishNumEl = document.getElementById("wishNum");
@@ -894,7 +1142,7 @@ document.getElementById("wishBtn").addEventListener("click", sendWish);
 wishInput.addEventListener("keydown", (e) => { if (e.key === "Enter") sendWish(); });
 
 /* =========================================================
-   6. 蛋糕
+   7. 蛋糕
    ========================================================= */
 const cakeEl = document.getElementById("cakeEl");
 const cakeHint = document.getElementById("cakeHint");
@@ -958,7 +1206,7 @@ document.getElementById("blessingClose").addEventListener("click", () => {
 });
 
 /* =========================================================
-   7. 回忆卡片倾斜
+   8. 回忆卡片倾斜
    ========================================================= */
 document.querySelectorAll(".mem-card").forEach(card => {
   card.addEventListener("mousemove", (e) => {
@@ -984,7 +1232,7 @@ document.querySelectorAll(".mem-card").forEach(card => {
 });
 
 /* =========================================================
-   8. 音乐
+   9. 音乐
    ========================================================= */
 const bgm = document.getElementById("bgm");
 const musicBtn = document.getElementById("musicBtn");
@@ -999,6 +1247,7 @@ function tryPlay() {
 }
 
 window.addEventListener("click", function firstPlay() {
+  if (!entered) return;
   tryPlay();
   window.removeEventListener("click", firstPlay);
 }, { once: true });
@@ -1026,7 +1275,7 @@ bgm.addEventListener("error", () => {
 });
 
 /* =========================================================
-   9. 内容页：单图 + 图上大文本框
+   10. 内容页：图片 + 黄色区域文本框
    ========================================================= */
 (function contentPage(){
   const img = document.getElementById("contentImg");
@@ -1048,8 +1297,7 @@ bgm.addEventListener("error", () => {
   img.addEventListener("load", syncPlaceholder);
   img.addEventListener("error", syncPlaceholder);
 
-  // 图上文本自动保存
-  const OVERLAY_KEY = "xingxing_overlay_text_v2";
+  const OVERLAY_KEY = "xingxing_overlay_text_v3";
   try {
     const savedO = localStorage.getItem(OVERLAY_KEY);
     if (savedO) overlayText.value = savedO;
@@ -1057,6 +1305,37 @@ bgm.addEventListener("error", () => {
   overlayText.addEventListener("input", () => {
     try { localStorage.setItem(OVERLAY_KEY, overlayText.value); } catch(e) {}
   });
+})();
+
+/* =========================================================
+   11. 两个视频页：图上文本框自动保存
+   ========================================================= */
+(function videoPages(){
+  const overlay1 = document.getElementById("overlayText1");
+  const overlay2 = document.getElementById("overlayText2");
+
+  const KEY1 = "xingxing_overlay_video1_v1";
+  const KEY2 = "xingxing_overlay_video2_v1";
+
+  if (overlay1) {
+    try {
+      const s = localStorage.getItem(KEY1);
+      if (s) overlay1.value = s;
+    } catch(e) {}
+    overlay1.addEventListener("input", () => {
+      try { localStorage.setItem(KEY1, overlay1.value); } catch(e) {}
+    });
+  }
+
+  if (overlay2) {
+    try {
+      const s = localStorage.getItem(KEY2);
+      if (s) overlay2.value = s;
+    } catch(e) {}
+    overlay2.addEventListener("input", () => {
+      try { localStorage.setItem(KEY2, overlay2.value); } catch(e) {}
+    });
+  }
 })();
 </script>
 </body>

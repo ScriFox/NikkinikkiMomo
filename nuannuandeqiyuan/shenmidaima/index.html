@@ -16,37 +16,70 @@ html, body {
   overflow: hidden;
 }
 body {
-  background: linear-gradient(135deg, #c7f2e1 0%, #d6f7e8 70%, #fff9cc 100%);
   font-family: "Courier New", monospace;
-}
-.stage-box {
-  width: 100vw;
-  height: 100vh;
   display: grid;
-  place-items: start center;
-  padding-top: 12vh;
+  place-items: center;
+  background: #c7f2e1; /* 图片未加载时的兜底底色 */
+}
+
+/* ====== 舞台：严格按 3200×2136 比例等比缩放，不拉伸压缩 ====== */
+.stage {
+  position: relative;
+  aspect-ratio: 3200 / 2136;
+  width: min(100vw, calc(100vh * 3200 / 2136));
+  height: auto;
+  /* 沿用原来的背景图引用，文件名不变；contain 保持比例，铺不满留边 */
+  background-image: url("神秘代码.png");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ====== 爱心只落在图中黄色正文区域内 ======
+   以下百分比按原图弹窗正文区实测：
+   弹窗外框 x 31~1220 / y 24~700，标题栏底边约 y=147（原图 1249×717） */
+.stage-box {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 21%;
+  bottom: 6%;
+  overflow: hidden; /* 字符画限制在黄色区域内，不溢出到标题栏/边框 */
+  display: grid;
+  place-items: center;
 }
 #stage {
   white-space: pre;
   font-family: monospace;
-  line-height: 1;
-  color: #ff88aa;
-  font-size: clamp(10px, 2.2vw, 40px);
+  line-height: 1.3;
+  color: #B87435;
+  /* 初始字号，实际由 JS 按黄色区域可用宽高计算覆盖 */
+  font-size: clamp(6px, 1.6vw, 24px);
+  text-align: center;
 }
 </style>
 </head>
 <body>
-<div class="stage-box">
-  <pre id="stage"></pre>
+
+<div class="stage">
+  <div class="stage-box">
+    <pre id="stage"></pre>
+  </div>
 </div>
+
 <script>
 const stageDom = document.getElementById('stage');
+const stageBox = document.querySelector('.stage-box');
+
 const m = "(*^" + String.fromCharCode(0x25bd) + "^*)" + String.fromCharCode(0x30ce) + "Nikki" + String.fromCharCode(0x2606);
 const ks = [];
 for (let i = 0; i <= 7; i++) ks.push(0.16 + i * 0.09);
 ks.push(0.7, 0.79, 0.7, 0.79);
 
-let n = 0;
+// ASCII 网格固定：60 列 × 29 行
+const COLS = 60;
+const ROWS = 29;
+
 let frameIdx = 0;
 
 function render(kVal) {
@@ -55,7 +88,7 @@ function render(kVal) {
     let line = "";
     for (let x = -30; x <= 29; x++) {
       const a = x * 0.05 / kVal;
-      const b = y * 0.1 / kVal;
+      const b = y * 0.13 / kVal;
       const c = a * a + b * b - 1;
       if (c * c * c <= a * a * b * b * b) {
         line += "NIKKI"[(x + 60 + y) % 5];
@@ -65,8 +98,8 @@ function render(kVal) {
     }
     r.push(line);
   }
-  ++n;
-  if (n === 12) {
+  // 到中间帧后，每帧都在爱心中心挖空并保留表情
+  if (frameIdx >= 6) {
     for (let i = 11; i <= 13; i++) {
       r[i] = r[i].substring(0, 20) + " ".repeat(21) + r[i].substring(41);
     }
@@ -75,15 +108,38 @@ function render(kVal) {
   return r.join("\n");
 }
 
+// 根据黄色区域可用宽高反推字号，保证整颗心都在区域内
+function fitFontSize() {
+  const availW = stageBox.clientWidth;
+  const availH = stageBox.clientHeight;
+  if (!availW || !availH) return;
+  // 等宽字体字符宽约为字号的 0.6 倍，行高按 1.3 倍字号算；留一点余量不撑满
+  const byWidth = (availW * 0.9) / (COLS * 0.6);
+  const byHeight = (availH * 0.9) / (ROWS * 1.3);
+  const size = Math.min(byWidth, byHeight);
+  stageDom.style.fontSize = Math.max(6, Math.min(size, 28)) + "px";
+}
+
 function loop() {
   const k = ks[frameIdx];
   stageDom.textContent = render(k);
   frameIdx++;
-  // 12 帧全部播完就停止，不再循环
   if (frameIdx < ks.length) {
-    setTimeout(loop, 180);
-  }
+  setTimeout(loop, 180);
+} else {
+  // 播放完一轮，等待2000ms，重置帧从头再来
+  setTimeout(()=>{
+    frameIdx = 0;
+    loop();
+  }, 2000);
 }
+
+}
+
+// 窗口/舞台尺寸变化时重新适配字号
+window.addEventListener('resize', fitFontSize);
+
+fitFontSize();
 loop();
 </script>
 </body>
