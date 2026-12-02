@@ -415,25 +415,28 @@ a,button,input,textarea{cursor:none;}
 /* 图片右上角按钮 */
 .code-btn{
   position:absolute;
-  right:5%;top:3%;
+  right:12px;top:12px;
   z-index:5;
-  padding:4px 8px;                   /* 缩小内边距 */
-  border-radius:0;                   /* 去掉圆角 */
-  border:none;                       /* 去掉边框 */
-  background:transparent;            /* 背景透明 */
-  backdrop-filter:none;              /* 去掉模糊 */
-  box-shadow:none;                   /* 去掉阴影 */
-  color:#FFFFFF;                   /* 换成大喵褐色 */
+  padding:6px 17px;                  
+  border-radius:999px;               
+  border:none;                       
+  background:transparent !important; /* 默认背景透明 */
+  color:#FFFFFF;                     /* 保持你的文字颜色 */
   font-family:var(--font-main);
-  font-size:15px;
+  font-size:15px;                    /* 基础字号 */
   letter-spacing:.08em;
-  text-decoration:underline;         /* 加下划线 */
-  text-underline-offset:3px;         /* 下划线往下挪一点，好看些 */
-  transition:opacity .2s;            /* 悬停效果换成透明度变化 */
+  text-decoration:underline;         
+  text-underline-offset:3px;         
+  transition:font-size 0.3s ease;    /* 平滑放大 */
+  display:inline-block;              
 }
+
 .code-btn:hover{
-  opacity:0.7;                       /* 悬停时变暗一点 */
-  transform:none;                    /* 去掉之前的缩放 */
+  font-size:17px !important;         /* 悬停放大 */
+  background:transparent !important; /* 悬停也是透明 */
+  color:#ffffff !important;          /* 文字颜色不变 */
+  opacity:1 !important;              /* 绝对不透明 */
+  transform:none !important;         
 }
 .code-btn:hover{background:#fff;transform:scale(1.05);}
 
@@ -717,7 +720,7 @@ a,button,input,textarea{cursor:none;}
     <div id="typewriter"><span id="typeText"></span><span class="caret"></span></div>
     <div class="hint">
       向下滑动↓ 轻触屏幕，绽放烟花<br>
-      <span class="sub-hint">PS：这个网站有9页，如果遇到阻塞，请使劲往下滑</span>
+      <span class="sub-hint">PS：这个网站有9页，如果遇到滞涩，请使劲往下滑。也可点击右侧小圆点</span>
     </div>
   </div>
 
@@ -788,7 +791,7 @@ foreach ($k in $ks) {
         </textarea>
         
         <!-- 右上角按钮 -->
-        <a class="code-btn" href="#https://scrifox.github.io/NikkinikkiMomo/nuannuandeqiyuan/shenmidaima" target="_blank">查看大喵的神秘代码→</a>
+        <a class="code-btn" href="https://scrifox.github.io/NikkinikkiMomo/nuannuandeqiyuan/shenmidaima" target="_blank">查看大喵的神秘代码→</a>
       </div>
     </div>
   </div>
