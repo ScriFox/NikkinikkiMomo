@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>星星的祈愿</title>
+<title>暖暖的祈愿</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap" rel="stylesheet">
@@ -101,39 +101,34 @@ a,button,input,textarea{cursor:none;}
   display:flex;align-items:center;justify-content:center;
   cursor:none;
 }
-/* 中心图片位置 */
 .gate-center-img{
   width:160px;height:160px;
   border-radius:50%;
   object-fit:contain;
-  background:rgba(255,255,255,.35);
-  box-shadow:0 0 40px rgba(255,224,138,.5), 0 0 80px rgba(242,109,154,.3);
+  background:transparent;
   z-index:2;
   animation:centerBreath 3.2s ease-in-out infinite;
-  transform: scale(1.3);    /* 新增这行，放大中间图案。觉得不够大就改 1.5 */
 }
 @keyframes centerBreath{
-  0%,100%{transform:scale(1);box-shadow:0 0 30px rgba(255,224,138,.4);}
-  50%{transform:scale(1.05);box-shadow:0 0 60px rgba(255,224,138,.8), 0 0 100px rgba(242,109,154,.4);}
+  0%,100%{transform:scale(1.3); box-shadow:0 0 30px rgba(255,224,138,.4);}
+  50%{transform:scale(1.36); box-shadow:0 0 60px rgba(255,224,138,.8), 0 0 100px rgba(242,109,154,.4);}
 }
-/* 环绕元素容器 */
 .orbit{
   position:absolute;inset:0;
-  animation:orbitSpin 5s linear infinite;
+  animation:orbitSpin 8s linear infinite;
   pointer-events:none;
 }
 @keyframes orbitSpin{to{transform:rotate(360deg);}}
-/* 单个环绕图片位置 */
 .orbit-img{
   position:absolute;
   width:70px;height:70px;
   border-radius:18px;
   object-fit:cover;
+  background:transparent;
   top:50%;left:50%;
-  transform-origin:0 0;
-  animation:orbitSpin 5s linear infinite reverse;
+  margin-top:-35px; 
+  margin-left:-35px;
 }
-/* 5个环绕位置，用 transform 定位在圆周上 */
 .orbit-img:nth-child(1){transform:rotate(0deg) translate(160px) rotate(0deg);}
 .orbit-img:nth-child(2){transform:rotate(72deg) translate(160px) rotate(-72deg);}
 .orbit-img:nth-child(3){transform:rotate(144deg) translate(160px) rotate(-144deg);}
@@ -141,10 +136,10 @@ a,button,input,textarea{cursor:none;}
 .orbit-img:nth-child(5){transform:rotate(288deg) translate(160px) rotate(-288deg);}
 
 .gate-hint{
-  position: relative;         /* 先给个相对定位 */
-  top: -30px;                 /* 负数就是往上提，改这里的数字，-50px不行就 -100px，肯定能动 */
+  position: relative;         
+  top: -30px;                 
   font-family:var(--font-title);
-  font-size:15px;
+  font-size:30px;
   letter-spacing:.5em;
   text-indent:.5em;
   color:var(--pink);
@@ -243,7 +238,7 @@ a,button,input,textarea{cursor:none;}
 /* ==================== 首页 Hero ==================== */
 #hero .big-title{
   font-family:var(--font-title);
-  font-size:clamp(38px,8vw,72px);
+  font-size:clamp(46px,9.5vw,86px);
   letter-spacing:.14em;text-indent:.14em;
   color:var(--sky);
   line-height:1.3;font-weight:700;
@@ -267,14 +262,18 @@ a,button,input,textarea{cursor:none;}
 }
 @keyframes blink{50%{opacity:0;}}
 #hero .hint{
-  margin-top:72px;font-size:13px;
+  margin-top:100px;font-size:11px;
   color:var(--ink-soft);letter-spacing:.12em;
   line-height:2.6;
   animation:hintBreath 3s ease-in-out infinite;
 }
 #hero .hint .sub-hint{
-  font-size:11px;
+  font-size:9px;
   opacity:.6;
+  display:block;
+  margin-top:40px;
+  position:relative;
+  top:20px;
 }
 
 /* ==================== 通用章节 ==================== */
@@ -378,73 +377,111 @@ a,button,input,textarea{cursor:none;}
 /* 图片页专属：黄色区域限定 + 滚动条 */
 #contentPage .text-overlay-yellow{
   position:absolute;
-  /* 位置控制：left/right控制左右宽度，top/bottom控制上下高度和位置 */
   left:22%;
   right:22%;
-  top:33%;      /* 从30%改到45%，整体下移 */
-  bottom:25%;   /* 从30%改到20%，高度拉窄 */
+  top:33%;      
+  bottom:25%;   
   
   width:auto;height:auto;
   resize:none;
   border-radius:9px;
-  border:none;                  /* 去掉边框，更干净 */
-  background:transparent;       /* 背景变全透明 */
-  backdrop-filter:none;         /* 去掉磨砂模糊 */
+  border:none;                  
+  background:transparent;       
+  backdrop-filter:none;         
   padding:10px 12px;
   font-family:var(--font-main);
-  font-size:13px;               /* 字稍微放大一点，方便看清 */
+  font-size:13px;               
   line-height:1.7;
   color:var(--ink);
   outline:none;
   letter-spacing:.02em;
-  box-shadow:none;              /* 去掉阴影 */
-  overflow-y:auto;              /* 保持内部滚动条 */
+  box-shadow:none;              
+  overflow-y:auto;              
   z-index:4;
 }
-/* 鼠标点进去的时候，才给一点点微弱的背景，防止看不清字 */
 #contentPage .text-overlay-yellow:focus{
   background:rgba(255,253,249,.25);
 }
 #contentPage .text-overlay-yellow::-webkit-scrollbar{width:5px;}
 #contentPage .text-overlay-yellow::-webkit-scrollbar-track{background:transparent;}
 #contentPage .text-overlay-yellow::-webkit-scrollbar-thumb{background:rgba(242,109,154,.4);border-radius:3px;}
-#contentPage .text-overlay-yellow::-webkit-scrollbar{width:5px;}
-#contentPage .text-overlay-yellow::-webkit-scrollbar-track{background:transparent;}
-#contentPage .text-overlay-yellow::-webkit-scrollbar-thumb{background:var(--pink-soft);border-radius:3px;}
 
-/* 图片右上角按钮 */
+/* 图片右上角按钮 - 修复了颜色/背景冲突 */
 .code-btn{
   position:absolute;
   right:12px;top:12px;
-  z-index:5;
-  padding:6px 17px;                  
+  z-index:99;
+  padding:6px 17px;                
   border-radius:999px;               
   border:none;                       
-  background:transparent !important; /* 默认背景透明 */
-  color:#FFFFFF;                     /* 保持你的文字颜色 */
+  background:transparent !important; 
+  color:#FFFFFF !important;          
   font-family:var(--font-main);
-  font-size:15px;                    /* 基础字号 */
+  font-size:15px;                    
+  font-weight:bold;
   letter-spacing:.08em;
   text-decoration:underline;         
   text-underline-offset:3px;         
-  transition:font-size 0.3s ease;    /* 平滑放大 */
   display:inline-block;              
+  pointer-events:auto;               
+  transition:font-size 0.3s ease, opacity 0.3s;    
 }
 
 .code-btn:hover{
-  font-size:17px !important;         /* 悬停放大 */
-  background:transparent !important; /* 悬停也是透明 */
-  color:#ffffff !important;          /* 文字颜色不变 */
-  opacity:1 !important;              /* 绝对不透明 */
+  font-size:19px !important;         
+  background:transparent !important; 
+  color:#FFFFFF !important;          
+  opacity:1 !important;              
   transform:none !important;         
 }
-.code-btn:hover{background:#fff;transform:scale(1.05);}
 
-@media (max-width:600px){
-  .content-image-card{width:min(340px,88vw);}
-  .text-overlay{font-size:12px;padding:10px 12px;}
-  #contentPage .text-overlay-yellow{font-size:11px;padding:8px 10px;}
-  .code-btn{font-size:10px;padding:4px 10px;right:8px;top:8px;}
+/* 左侧“滑动可查看代码” */
+.code-slide-hint{
+  position:absolute;
+  left:calc(12px + 2em);
+  top:12px;
+  z-index:99;
+  padding:6px 17px;
+  border-radius:999px;
+  border:none;
+  background:transparent !important;
+  color:#FFFFFF !important;
+  font-family:var(--font-main);
+  font-size:15px;
+  font-weight:bold;
+  letter-spacing:.08em;
+  text-decoration:none;
+  display:inline-block;
+  pointer-events:none;
+}
+
+/* 第5页右下角语音版链接 */
+.voice-link{
+  position:absolute;
+  right:18px;
+  bottom:18px;
+  z-index:10;
+  padding:6px 17px;
+  border-radius:999px;
+  border:none;
+  background:transparent !important;
+  color:#FFFFFF !important;
+  font-family:var(--font-main);
+  font-size:15px;
+  font-weight:bold;
+  letter-spacing:.08em;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  display:inline-block;
+  pointer-events:auto;
+  transition:font-size 0.3s ease, opacity 0.3s;
+}
+.voice-link:hover{
+  font-size:19px !important;
+  background:transparent !important;
+  color:#FFFFFF !important;
+  opacity:1 !important;
+  transform:none !important;
 }
 
 /* ==================== 许愿区 ==================== */
@@ -499,52 +536,111 @@ a,button,input,textarea{cursor:none;}
 /* ==================== 蛋糕区 ==================== */
 .cake-stage{display:flex;flex-direction:column;align-items:center;gap:28px;}
 .cake{
-  position:relative;width:260px;height:220px;
+  position:relative;width:340px;height:300px;
   transition:transform .3s;
-  filter:drop-shadow(0 8px 24px rgba(242,109,154,.12));
+  filter:drop-shadow(0 10px 28px rgba(242,109,154,.15));
 }
-.cake:hover{transform:scale(1.03);}
+.cake:hover{transform:scale(1.05);}
 .plate{
   position:absolute;bottom:0;left:50%;transform:translateX(-50%);
-  width:300px;height:16px;border-radius:50%;
-  background:radial-gradient(ellipse,rgba(242,109,154,.15),transparent 70%);
+  width:400px;height:22px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(242,109,154,.25),transparent 70%);
+  box-shadow:0 6px 20px rgba(242,109,154,.18);
 }
-.layer{position:absolute;left:50%;transform:translateX(-50%);border-radius:10px;}
-.layer1{bottom:12px;width:240px;height:70px;background:linear-gradient(180deg,rgba(253,232,240,.9),rgba(251,208,223,.9));backdrop-filter:blur(4px);}
-.layer2{bottom:76px;width:190px;height:60px;background:linear-gradient(180deg,rgba(255,245,248,.9),rgba(253,232,240,.9));backdrop-filter:blur(4px);}
-.layer1::before,.layer2::before{
-  content:"";position:absolute;top:0;left:0;right:0;height:12px;
-  border-radius:10px 10px 0 0;background:rgba(255,255,255,.6);
+/* 蛋糕层 */
+.layer{position:absolute;left:50%;transform:translateX(-50%);border-radius:16px;}
+.layer1{
+  bottom:16px;width:320px;height:90px;
+  background:linear-gradient(180deg,#FDE8F0,#FBD0DF);
+  box-shadow:inset 0 -8px 16px rgba(242,109,154,.12), 0 6px 16px rgba(242,109,154,.18);
 }
-.drips{position:absolute;top:12px;left:0;width:100%;display:flex;justify-content:space-evenly;}
-.drips i{width:10px;height:14px;border-radius:0 0 8px 8px;background:rgba(255,255,255,.7);display:block;}
-.candles{position:absolute;bottom:132px;left:50%;transform:translateX(-50%);display:flex;gap:18px;}
+.layer2{
+  bottom:100px;width:260px;height:78px;
+  background:linear-gradient(180deg,#FFF5F8,#FDE8F0);
+  box-shadow:inset 0 -8px 16px rgba(242,109,154,.1), 0 6px 16px rgba(242,109,154,.14);
+}
+.layer3{
+  bottom:172px;width:200px;height:64px;
+  background:linear-gradient(180deg,#FFFCFA,#FFF0F6);
+  box-shadow:inset 0 -8px 16px rgba(242,109,154,.08), 0 6px 16px rgba(242,109,154,.12);
+}
+.layer4{
+  bottom:230px;width:140px;height:50px;
+  background:linear-gradient(180deg,#FFFFFF,#FFF8FA);
+  box-shadow:inset 0 -6px 12px rgba(242,109,154,.06), 0 4px 12px rgba(242,109,154,.1);
+}
+.layer1::before,.layer2::before,.layer3::before,.layer4::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:16px;
+  border-radius:16px 16px 0 0;background:rgba(255,255,255,.75);
+}
+/* 奶油滴落 */
+.drips{position:absolute;top:16px;left:0;width:100%;display:flex;justify-content:space-evenly;}
+.drips i{width:14px;height:20px;border-radius:0 0 12px 12px;background:rgba(255,255,255,.85);display:block;}
+/* 樱桃 */
+.cherry{
+  position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  width:24px;height:24px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#FF6B8A,#E23E6A);
+  box-shadow:0 3px 8px rgba(226,62,106,.45);
+  z-index:5;
+}
+.cherry::before{
+  content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+  width:2px;height:10px;background:#5A8F3E;border-radius:1px;
+}
+/* 奶油球装饰 */
+.cream-dollop{
+  position:absolute;bottom:-8px;width:36px;height:18px;
+  border-radius:50% 50% 40% 40%;
+  background:rgba(255,255,255,.9);
+  box-shadow:0 2px 6px rgba(242,109,154,.12);
+}
+.cream-dollop:nth-child(1){left:12%;}
+.cream-dollop:nth-child(2){left:36%;}
+.cream-dollop:nth-child(3){left:60%;}
+.cream-dollop:nth-child(4){left:84%;}
+/* 星星装饰 */
+.star-deco{
+  position:absolute;
+  color:var(--yellow);
+  font-size:14px;
+  text-shadow:0 0 8px rgba(255,224,138,.8);
+  z-index:4;
+}
+.star-deco:nth-child(1){left:8%;top:40%;}
+.star-deco:nth-child(2){right:8%;top:55%;}
+.star-deco:nth-child(3){left:20%;top:20%;}
+.star-deco:nth-child(4){right:20%;top:30%;}
+/* 蜡烛 */
+.candles{position:absolute;bottom:280px;left:50%;transform:translateX(-50%);display:flex;gap:24px;z-index:6;}
 .candle{
-  position:relative;width:8px;height:36px;border-radius:3px;
-  background:repeating-linear-gradient(45deg,var(--pink-soft) 0 5px,#fff 5px 10px);
+  position:relative;width:12px;height:50px;border-radius:6px;
+  background:repeating-linear-gradient(45deg,#FBD0DF 0 7px,#fff 7px 14px);
+  box-shadow:0 3px 6px rgba(242,109,154,.18);
 }
 .flame{
-  position:absolute;top:-16px;left:50%;transform:translateX(-50%);
-  width:10px;height:16px;
+  position:absolute;top:-22px;left:50%;transform:translateX(-50%);
+  width:14px;height:22px;
   border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
-  background:radial-gradient(circle at 50% 70%,#fff 0%,#FFE08A 40%,var(--pink) 90%);
+  background:radial-gradient(circle at 50% 70%,#fff 0%,#FFE08A 40%,#F26D9A 90%);
   opacity:0;transition:opacity .4s;
   animation:flicker .3s ease-in-out infinite alternate;
+  box-shadow:0 0 20px rgba(255,224,138,.7), 0 0 40px rgba(242,109,154,.35);
 }
 .candle.lit .flame{opacity:1;}
 @keyframes flicker{
   from{transform:translateX(-50%) scale(1) rotate(-1deg);}
-  to{transform:translateX(-48%) scale(1.06) rotate(2deg);}
+  to{transform:translateX(-48%) scale(1.08) rotate(2deg);}
 }
 .candle .glow{
-  position:absolute;top:-28px;left:50%;transform:translateX(-50%);
-  width:48px;height:48px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,224,138,.3),transparent 70%);
+  position:absolute;top:-38px;left:50%;transform:translateX(-50%);
+  width:64px;height:64px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,224,138,.4),transparent 70%);
   opacity:0;transition:opacity .4s;
 }
 .candle.lit .glow{opacity:1;}
-#cakeHint{margin-top:4px;font-size:12px;color:var(--ink-soft);letter-spacing:.1em;text-align:center;}
-#blowArea{display:none;flex-direction:column;align-items:center;gap:14px;}
+#cakeHint{margin-top:4px;font-size:13px;color:var(--ink-soft);letter-spacing:.1em;text-align:center;min-height:20px;}
+#blowArea{display:none;flex-direction:column;align-items:center;gap:14px;margin-top:-50px;}
 #blowBtn{
   padding:12px 40px;border-radius:999px;border:1px solid var(--line);
   background:rgba(255,253,249,.7);color:var(--sky);
@@ -555,8 +651,63 @@ a,button,input,textarea{cursor:none;}
   font-family:var(--font-main);
 }
 #blowBtn.holding{background:rgba(79,176,216,.1);transform:scale(.97);}
+#blowBtn2{
+  padding:12px 40px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(255,253,249,.7);color:var(--sky);
+  font-size:13px;font-weight:500;letter-spacing:.1em;
+  box-shadow:0 4px 20px rgba(74,63,68,.04);
+  user-select:none;-webkit-user-select:none;
+  transition:background .2s,transform .2s;
+  font-family:var(--font-main);
+  display:none;
+}
+#blowBtn2.holding{background:rgba(79,176,216,.1);transform:scale(.97);}
 #blowBar{width:200px;height:4px;border-radius:2px;background:rgba(74,63,68,.06);overflow:hidden;}
 #blowFill{height:100%;width:0%;border-radius:2px;background:linear-gradient(90deg,var(--lav),var(--pink),var(--yellow));transition:width .1s linear;}
+#blowBar2{width:200px;height:4px;border-radius:2px;background:rgba(74,63,68,.06);overflow:hidden;display:none;}
+#blowFill2{height:100%;width:0%;border-radius:2px;background:linear-gradient(90deg,var(--mint),var(--cyan),var(--lav));transition:width .1s linear;}
+
+/* ==================== 新增滑动文字页 ==================== */
+#scrollPage .scroll-stage{
+  position:relative;
+  width:min(760px,92vw);
+  height:min(480px,70vh);
+  border-radius:24px;
+  overflow:hidden;
+  background:
+    conic-gradient(from 0deg at 30% 30%, rgba(251,208,223,.6) 0deg 60deg, rgba(255,224,138,.5) 60deg 120deg, rgba(165,124,255,.5) 120deg 180deg, rgba(126,216,240,.5) 180deg 240deg, rgba(111,224,200,.5) 240deg 300deg, rgba(255,176,122,.5) 300deg 360deg),
+    conic-gradient(from 180deg at 70% 70%, rgba(255,176,122,.5) 0deg 70deg, rgba(126,216,240,.5) 70deg 140deg, rgba(251,208,223,.5) 140deg 210deg, rgba(165,124,255,.5) 210deg 280deg, rgba(255,224,138,.5) 280deg 360deg);
+  background-blend-mode: soft-light;
+  animation: scrollBgShift 8s ease-in-out infinite alternate;
+  box-shadow:0 12px 48px rgba(74,63,68,.1);
+}
+@keyframes scrollBgShift{
+  0%{filter:hue-rotate(0deg) saturate(1);}
+  50%{filter:hue-rotate(20deg) saturate(1.3);}
+  100%{filter:hue-rotate(0deg) saturate(1);}
+}
+.scroll-text-overlay{
+  position:absolute;
+  inset:10%;
+  overflow:hidden;
+  border-radius:16px;
+  background:rgba(255,253,249,.35);
+  backdrop-filter:blur(6px);
+  padding:20px 24px;
+}
+.scroll-text-inner{
+  animation: autoScroll var(--scrollDur, 12s) linear infinite;
+  color:var(--ink);
+  font-size:15px;
+  line-height:2.4;
+  letter-spacing:.05em;
+  text-align:left;
+  white-space:pre-line;
+}
+@keyframes autoScroll{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-50%);}
+}
 
 /* ==================== 回忆卡片 ==================== */
 .cards{
@@ -612,11 +763,11 @@ a,button,input,textarea{cursor:none;}
 #blessing p{line-height:2.2;color:var(--ink);white-space:pre-line;font-size:14px;}
 #blessingClose{
   margin-top:28px;padding:10px 36px;border-radius:999px;
-  border:1px solid var(--line);background:transparent;
-  color:var(--pink);font-size:13px;letter-spacing:.1em;
+  border:1.5px solid var(--pink);background:var(--yellow);
+  color:var(--ink);font-size:13px;letter-spacing:.1em;
   transition:background .2s,transform .2s;font-family:var(--font-main);
 }
-#blessingClose:hover{background:rgba(242,109,154,.08);transform:scale(1.02);}
+#blessingClose:hover{background:#FFD966;transform:scale(1.02);}
 
 /* ==================== 页脚 ==================== */
 #page-footer{justify-content:center;}
@@ -627,6 +778,19 @@ a,button,input,textarea{cursor:none;}
 #page-footer p{
   color:var(--ink-soft);font-size:12px;
   letter-spacing:.12em;line-height:2.4;
+}
+.footer-extra{
+  position:fixed;
+  right:50px;
+  bottom:50px;
+  font-size:10px;
+  color:var(--ink-soft);
+  opacity:.9;
+  letter-spacing:.08em;
+  line-height:2;
+  text-align:right;
+  pointer-events:none;
+  z-index:10;
 }
 
 /* ==================== 翻页指示点 ==================== */
@@ -648,12 +812,15 @@ a,button,input,textarea{cursor:none;}
   #pageDots{right:12px;gap:8px;}
   .gate-circle-wrap{width:260px;height:260px;}
   .gate-center-img{width:110px;height:110px;}
-  .orbit-img{width:50px;height:50px;border-radius:12px;}
-  .orbit-img:nth-child(1){transform:rotate(0deg) translate(110px) rotate(0deg);}
-  .orbit-img:nth-child(2){transform:rotate(72deg) translate(110px) rotate(-72deg);}
-  .orbit-img:nth-child(3){transform:rotate(144deg) translate(110px) rotate(-144deg);}
-  .orbit-img:nth-child(4){transform:rotate(216deg) translate(110px) rotate(-216deg);}
-  .orbit-img:nth-child(5){transform:rotate(288deg) translate(110px) rotate(-288deg);}
+  .orbit-img{width:50px;height:50px;border-radius:12px;margin-top:-25px;margin-left:-25px;}
+  .orbit-img:nth-child(1){transform:rotate(0deg) translate(120px) rotate(0deg);}
+  .orbit-img:nth-child(2){transform:rotate(72deg) translate(120px) rotate(-72deg);}
+  .orbit-img:nth-child(3){transform:rotate(144deg) translate(120px) rotate(-144deg);}
+  .orbit-img:nth-child(4){transform:rotate(216deg) translate(120px) rotate(-216deg);}
+  .orbit-img:nth-child(5){transform:rotate(288deg) translate(120px) rotate(-288deg);}
+  .code-slide-hint{font-size:12px;padding:4px 10px;left:calc(8px + 2em);top:8px;}
+  .footer-extra{right:20px;bottom:30px;font-size:9px;}
+  .voice-link{font-size:12px;padding:4px 10px;right:8px;bottom:8px;}
 }
 </style>
 <base target="_blank">
@@ -663,10 +830,7 @@ a,button,input,textarea{cursor:none;}
 <!-- 开场门：纯图片环绕 -->
 <div id="gate">
   <div class="gate-circle-wrap" id="enterBtn" title="敲敲大喵">
-    <!-- 中心图片位置 -->
     <img src="蛋糕暖喵透明底领结改色.png" alt="" class="gate-center-img" id="gateCenterImg">
-    
-    <!-- 环绕的 5 个图片位置（把 src 换成你的图） -->
     <div class="orbit">
       <img src="西西亚新鲜小暖无背景透明底.png" alt="" class="orbit-img">
       <img src="大喵的肥肥嘴努子透明底.png" alt="" class="orbit-img">
@@ -704,9 +868,9 @@ a,button,input,textarea{cursor:none;}
 <!-- 祝福弹窗 -->
 <div id="blessing">
   <div class="card">
-    <h2>愿望成真</h2>
+    <h2>暖暖的心愿回礼</h2>
     <p id="blessingText"></p>
-    <button id="blessingClose">收下祝福</button>
+    <button id="blessingClose">收下暖暖的心愿回礼</button>
   </div>
 </div>
 
@@ -715,18 +879,23 @@ a,button,input,textarea{cursor:none;}
 
   <!-- 第 1 页：首页 -->
   <div class="page active" data-page="0">
-    <h1 class="big-title" id="hero">星星的祈愿</h1>
-    <div class="title-en">WISHES OF XINGXING</div>
-    <div id="typewriter"><span id="typeText"></span><span class="caret"></span></div>
+    <h1 class="big-title" id="hero">暖暖的祈愿</h1>
+    <div class="title-en">Nikki' Wish</div>
+    <div id="typewriter">
+      <div id="typeLine1"></div>
+      <div id="typeLine2"></div>
+    </div>
     <div class="hint">
-      向下滑动↓ 轻触屏幕，绽放烟花<br>
-      <span class="sub-hint">PS：这个网站有9页，如果遇到滞涩，请使劲往下滑。也可点击右侧小圆点</span>
+      向下滑动↓ 轻触屏幕，绽放烟花
+    </div>
+    <div class="hint-sub-wrap">
+      <span class="sub-hint">（PS：这个网站有九页，加载较慢；如浏览滞涩，请使劲儿往下滑，也可点击右侧粉色小圆点）</span>
     </div>
   </div>
 
   <!-- 第 2 页：视频 1 -->
   <div class="page" data-page="1" id="videoPage1">
-    <h2 class="sec-title">康康大喵的乱七八糟文件夹</h2>
+    <h2 class="sec-title">先来康康大喵的乱七八糟文件夹叭～</h2>
     <div class="divider" style="margin-bottom:20px;"></div>
     <div class="content-wrap">
       <div class="content-image-card">
@@ -738,7 +907,7 @@ a,button,input,textarea{cursor:none;}
 
   <!-- 第 3 页：视频 2 -->
   <div class="page" data-page="2" id="videoPage2">
-    <h2 class="sec-title">再留一段视频</h2>
+    <h2 class="sec-title">大喵的神秘摩斯电码</h2>
     <div class="divider" style="margin-bottom:20px;"></div>
     <div class="content-wrap">
       <div class="content-image-card">
@@ -753,17 +922,16 @@ a,button,input,textarea{cursor:none;}
 
   <!-- 第 4 页：图片 + 黄色区域文本框 + 按钮 -->
   <div class="page" data-page="3" id="contentPage">
-    <h2 class="sec-title">大喵的照片</h2>
+    <h2 class="sec-title">大喵的神秘代码</h2>
     <div class="divider" style="margin-bottom:20px;"></div>
     <div class="content-wrap">
       <div class="content-image-card">
-        <img src="神秘代码.png" alt="" id="contentImg">
+        <img src="神秘代码.jpg" alt="" id="contentImg">
         <div class="img-placeholder" id="imgPlaceholder">
           <span class="icon">🖼</span>
           <span>图片位置</span>
         </div>
-        
-        <!-- 黄色区域文本框（带滚动条） -->
+        <span class="code-slide-hint">滑动可查看代码</span>
         <textarea class="text-overlay-yellow" id="overlayText" maxlength="500">
 # MomoError:love for nikki (Run in PowerShell)
 $m = "(*^" + [char]0x25bd + "^*)" + [char]0x30ce + "Nikki" + [char]0x2606
@@ -789,29 +957,60 @@ foreach ($k in $ks) {
     sleep -m 180
 }
         </textarea>
-        
-        <!-- 右上角按钮 -->
         <a class="code-btn" href="https://scrifox.github.io/NikkinikkiMomo/nuannuandeqiyuan/shenmidaima" target="_blank">查看大喵的神秘代码→</a>
       </div>
     </div>
   </div>
 
-  <!-- 第 5 页：许愿 -->
-  <div class="page" data-page="4">
-    <h2 class="sec-title">许下心愿</h2>
-    <p class="sec-sub">把愿望告诉星星，它会替你保密</p>
+  <!-- ========== 第 5 页：滑动文字页 ========== -->
+  <div class="page" data-page="4" id="scrollPage">
+    <h2 class="sec-title">来自暖暖的小纸条</h2>
+    <div class="divider" style="margin-bottom:20px;"></div>
+    <div class="scroll-stage">
+      <div class="scroll-text-overlay">
+        <div class="scroll-text-inner" style="--scrollDur:14s;">
+          暖暖，生日快乐！
+
+这是大喵偷偷藏在代码里的小纸条。
+每一行字，都像是星星在眨眼，
+每一段话，都像是风在轻轻说——
+
+谢谢你一直在这里，
+谢谢你陪着暖暖走过那么多个日子。
+你敲下的每一个字，
+你留下的每一声笑，
+都是大喵心里最亮的星光。
+
+今天的蛋糕很甜，
+今天的蜡烛很暖，
+今天的你，也一定要开开心心呀。
+
+愿你的愿望都能实现，
+愿你的每一天都闪闪发光。
+
+—— 大喵留
+        </div>
+      </div>
+      <a class="voice-link" href="#" target="_blank">语音版慎入→</a>
+    </div>
+  </div>
+
+  <!-- 第 6 页：许愿 -->
+  <div class="page" data-page="5">
+    <h2 class="sec-title">写下你给暖暖的祝福吧</h2>
+    <p class="sec-sub" style="font-family:'Zen Maru Gothic','M PLUS Rounded 1c','PingFang SC',sans-serif; font-size:15px; letter-spacing:.15em; color:var(--pink);">愿 望 悄 悄 说 给 暖 暖 听</p>
     <div class="divider"></div>
     <div class="wish-box">
       <input id="wishInput" maxlength="30" placeholder="写下一个小愿望…">
-      <button id="wishBtn">送给星星</button>
+      <button id="wishBtn">送给暖暖</button>
     </div>
     <p id="wishCount">今夜已有 <b id="wishNum">0</b> 个愿望升上星空</p>
   </div>
 
-  <!-- 第 6 页：蛋糕 -->
-  <div class="page" data-page="5">
-    <h2 class="sec-title">生日快乐</h2>
-    <p class="sec-sub">点上蜡烛，许个愿，然后轻轻吹灭</p>
+  <!-- 第 7 页：蛋糕 -->
+  <div class="page" data-page="6">
+    <h2 class="sec-title">暖暖的生日蛋糕</h2>
+    <p class="sec-sub">帮暖暖点上蜡烛，等她许下愿望，然后轻轻吹灭</p>
     <div class="divider"></div>
     <div class="cake-stage">
       <div class="cake" id="cakeEl" title="点击点燃蜡烛">
@@ -820,24 +1019,41 @@ foreach ($k in $ks) {
           <div class="candle"><div class="glow"></div><div class="flame"></div></div>
           <div class="candle"><div class="glow"></div><div class="flame"></div></div>
         </div>
+        <div class="layer layer4">
+          <div class="cherry"></div>
+          <div class="drips"><i></i><i></i><i></i></div>
+          <div class="cream-dollop"></div>
+          <div class="cream-dollop"></div>
+        </div>
+        <div class="layer layer3">
+          <div class="drips"><i></i><i></i><i></i><i></i></div>
+          <div class="star-deco">✦</div>
+          <div class="star-deco">✦</div>
+        </div>
         <div class="layer layer2">
           <div class="drips"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="star-deco">✧</div>
+          <div class="star-deco">✧</div>
         </div>
         <div class="layer layer1">
           <div class="drips"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="cream-dollop"></div>
+          <div class="cream-dollop"></div>
         </div>
         <div class="plate"></div>
       </div>
-      <p id="cakeHint">轻触蛋糕，点燃蜡烛</p>
+      <p id="cakeHint">轻触蛋糕，给暖暖点上蜡烛</p>
       <div id="blowArea">
-        <button id="blowBtn">长按吹气</button>
+        <button id="blowBtn">暖暖正在许愿…请长按助力</button>
         <div id="blowBar"><div id="blowFill"></div></div>
+        <button id="blowBtn2">暖暖正在吹蜡烛…依然长按</button>
+        <div id="blowBar2"><div id="blowFill2"></div></div>
       </div>
     </div>
   </div>
 
-  <!-- 第 7 页：回忆 -->
-  <div class="page" data-page="6">
+  <!-- 第 8 页：回忆 -->
+  <div class="page" data-page="7">
     <h2 class="sec-title">闪闪发光的回忆</h2>
     <p class="sec-sub">把照片放进卡片里，每一张都会和星星一样亮</p>
     <div class="divider"></div>
@@ -860,27 +1076,32 @@ foreach ($k in $ks) {
     </div>
   </div>
 
-  <!-- 第 8 页：页脚 -->
-  <div class="page" data-page="7" id="page-footer">
+  <!-- 第 9 页：页脚 -->
+  <div class="page" data-page="8" id="page-footer">
     <span class="foot-star">✦</span>
     <p>
-      愿你眼里的星光，永远明亮；<br>
-      愿你许下的每个愿望，都有回声。<br><br>
-      —— 送给全世界最可爱的星星 · 生日快乐 ——
+      愿她眼里的星光，愿你眼中的璀璨，永远明亮；<br>
+      愿她许下的每一个愿望，都有回声；愿你向前的每个脚步，都掷地有声。<br><br>
+      — 送给全世界最好的暖暖·生日快乐 —<br>
+      —— 送给全奇迹大陆最好的搭配师·有幸遇见 ——
     </p>
   </div>
 
 </div><!-- /stage -->
+
+<!-- 页脚额外信息 -->
+<div class="footer-extra">
+  合作/投稿联系WX：<br>
+  keeki007<br>
+  ©糕剑狸
+</div>
 
 <script>
 /* =========================================================
    配置区
    ========================================================= */
 const CONFIG = {
-  typingLines: [
-    "你好呀，搭配师",
-  ],
-  blessing: "亲爱的星星：\n\n愿你的每一次许愿，都被星星听见；\n愿你的每一步前行，都有温柔相伴。\n\n生日快乐，闪闪发光的小女孩。",
+  blessing: "亲爱的搭配师：\n\n谢谢你的陪伴，\n谢谢你陪我过生日，\n今年的愿望也实现了呢。",
   wishKey: "xingxing_wishes_v1",
 };
 
@@ -920,7 +1141,7 @@ if (isTouch) {
 }
 
 if (!isTouch) {
-  document.querySelectorAll("button, input, .mem-card, .cake, textarea, #enterBtn, .code-btn").forEach(el => {
+  document.querySelectorAll("button, input, .mem-card, .cake, textarea, #enterBtn, .code-btn, .voice-link").forEach(el => {
     el.addEventListener("mouseenter", () => cursorVideo.classList.add("hover"));
     el.addEventListener("mouseleave", () => cursorVideo.classList.remove("hover"));
   });
@@ -1042,30 +1263,28 @@ if (!isTouch) {
 })();
 
 /* =========================================================
-   4. 打字机
+   4. 打字机（两行同时打）
    ========================================================= */
-const typeText = document.getElementById("typeText");
-let typingStarted = false;
-function startTyping() {
-  if (typingStarted) return;
-  typingStarted = true;
-  let li = 0, ci = 0;
-  (function type() {
-    if (li >= CONFIG.typingLines.length) return;
-    const line = CONFIG.typingLines[li];
-    if (ci < line.length) {
-      typeText.innerHTML += line[ci++];
-      setTimeout(type, 120);
-    } else {
-      li++; ci = 0;
-      if (li < CONFIG.typingLines.length) {
-        typeText.innerHTML += "<br>";
-        setTimeout(type, 600);
-      }
-    }
-  })();
-}
-setTimeout(startTyping, 600);
+(function typewriter(){
+  const line1 = document.getElementById("typeLine1");
+  const line2 = document.getElementById("typeLine2");
+  if (!line1 || !line2) return;
+  const text1 = "你好呀，搭配师！";
+  const text2 = "Hello, Stylist!";
+  let i = 0;
+  let started = false;
+  function type(){
+    if (started) return;
+    started = true;
+    const timer = setInterval(() => {
+      if (i < text1.length) line1.textContent += text1[i];
+      if (i < text2.length) line2.textContent += text2[i];
+      i++;
+      if (i >= Math.max(text1.length, text2.length)) clearInterval(timer);
+    }, 120);
+  }
+  setTimeout(type, 800);
+})();
 
 /* =========================================================
    5. 烟花
@@ -1109,7 +1328,7 @@ function launchFirework(x, y, count = 50) {
 }
 window.addEventListener("click", (e) => {
   if (!entered) return;
-  if (e.target.closest("button, input, textarea, #blessing, #gate, .code-btn")) return;
+  if (e.target.closest("button, input, textarea, #blessing, #gate, .code-btn, .voice-link")) return;
   launchFirework(e.clientX, e.clientY);
 });
 
@@ -1152,21 +1371,33 @@ const cakeHint = document.getElementById("cakeHint");
 const blowArea = document.getElementById("blowArea");
 const blowBtn = document.getElementById("blowBtn");
 const blowFill = document.getElementById("blowFill");
+const blowBtn2 = document.getElementById("blowBtn2");
+const blowFill2 = document.getElementById("blowFill2");
+const blowBar2 = document.getElementById("blowBar2");
 const candles = [...document.querySelectorAll(".candle")];
-let lit = false, blowProgress = 0, blowing = false, done = false;
+let lit = false, blowProgress = 0, blowProgress2 = 0, blowing = false, blowing2 = false, done = false;
 
 cakeEl.addEventListener("click", () => {
   if (lit || done) return;
   lit = true;
   candles.forEach((c, i) => setTimeout(() => c.classList.add("lit"), i * 350));
-  cakeHint.textContent = "蜡烛点好啦，许个愿吧";
+  cakeHint.textContent = "蜡烛点上了哦，等待暖暖许愿吧～";
+  cakeHint.style.transition = "opacity 0.6s ease";
+  cakeHint.style.opacity = "1";
+  let breathOn = true;
+  const breathInterval = setInterval(() => {
+    cakeHint.style.opacity = breathOn ? "0.3" : "1";
+    breathOn = !breathOn;
+  }, 1500);
   setTimeout(() => {
-    cakeHint.textContent = "许好愿了吗？长按下方按钮吹灭蜡烛";
+    clearInterval(breathInterval);
+    cakeHint.style.opacity = "1";
+    cakeHint.textContent = "";
     blowArea.style.display = "flex";
-  }, candles.length * 350 + 1200);
+  }, candles.length * 350 + 3000);
 });
 
-function startBlow(e) { if (lit && !done) { blowing = true; blowBtn.classList.add("holding"); e.preventDefault(); } }
+function startBlow(e) { if (lit && !done && !blowing2) { blowing = true; blowBtn.classList.add("holding"); e.preventDefault(); } }
 function stopBlow() { blowing = false; blowBtn.classList.remove("holding"); }
 blowBtn.addEventListener("mousedown", startBlow);
 blowBtn.addEventListener("touchstart", startBlow, { passive: false });
@@ -1178,7 +1409,14 @@ blowBtn.addEventListener("touchcancel", stopBlow);
   if (blowing && !done) {
     blowProgress += 0.5;
     blowFill.style.width = Math.min(blowProgress, 100) + "%";
-    if (blowProgress >= 100) extinguish();
+    if (blowProgress >= 100) {
+      blowing = false;
+      blowBtn.classList.remove("holding");
+      blowBtn.style.display = "none";
+      document.getElementById("blowBar").style.display = "none";
+      blowBtn2.style.display = "block";
+      blowBar2.style.display = "block";
+    }
   } else if (!done) {
     blowProgress = Math.max(blowProgress - 0.8, 0);
     blowFill.style.width = blowProgress + "%";
@@ -1186,8 +1424,28 @@ blowBtn.addEventListener("touchcancel", stopBlow);
   requestAnimationFrame(blowLoop);
 })();
 
+function startBlow2(e) { if (lit && !done && blowBtn2.style.display !== "none") { blowing2 = true; blowBtn2.classList.add("holding"); e.preventDefault(); } }
+function stopBlow2() { blowing2 = false; blowBtn2.classList.remove("holding"); }
+blowBtn2.addEventListener("mousedown", startBlow2);
+blowBtn2.addEventListener("touchstart", startBlow2, { passive: false });
+window.addEventListener("mouseup", stopBlow2);
+blowBtn2.addEventListener("touchend", stopBlow2);
+blowBtn2.addEventListener("touchcancel", stopBlow2);
+
+(function blowLoop2() {
+  if (blowing2 && !done) {
+    blowProgress2 += 0.5;
+    blowFill2.style.width = Math.min(blowProgress2, 100) + "%";
+    if (blowProgress2 >= 100) extinguish();
+  } else if (!done) {
+    blowProgress2 = Math.max(blowProgress2 - 0.8, 0);
+    blowFill2.style.width = blowProgress2 + "%";
+  }
+  requestAnimationFrame(blowLoop2);
+})();
+
 function extinguish() {
-  done = true; blowing = false;
+  done = true; blowing2 = false;
   blowArea.style.display = "none";
   cakeHint.textContent = "";
   candles.forEach((c, i) => setTimeout(() => c.classList.remove("lit"), i * 220));
