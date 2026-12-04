@@ -295,8 +295,7 @@ a,button,input,textarea{cursor:none;}
 
 /* ==================== 内容页通用 ==================== */
 #contentPage .content-wrap,
-#videoPage1 .content-wrap,
-#videoPage2 .content-wrap{
+#videoPage1 .content-wrap{
   width:min(760px,92vw);
   display:flex;
   flex-direction:column;
@@ -328,14 +327,16 @@ a,button,input,textarea{cursor:none;}
   background:rgba(255,255,255,.12);
   border-radius:22px;
 }
-.content-image-card .img-placeholder{
+.content-image-card .img-placeholder,
+.content-image-card .video-placeholder{
   position:absolute;inset:0;
   display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:8px;
   color:var(--ink-soft);font-size:13px;letter-spacing:.1em;
   pointer-events:none;
 }
-.content-image-card .img-placeholder .icon{
+.content-image-card .img-placeholder .icon,
+.content-image-card .video-placeholder .icon{
   font-size:32px;color:var(--pink);opacity:.6;
 }
 
@@ -369,8 +370,7 @@ a,button,input,textarea{cursor:none;}
 .text-overlay::placeholder{color:var(--ink-soft);opacity:.6;}
 
 /* 视频页的文本框（覆盖默认） */
-#videoPage1 .text-overlay,
-#videoPage2 .text-overlay{
+#videoPage1 .text-overlay{
   inset:8%;
 }
 
@@ -709,36 +709,6 @@ a,button,input,textarea{cursor:none;}
   100%{transform:translateY(-50%);}
 }
 
-/* ==================== 回忆卡片 ==================== */
-.cards{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-  gap:22px;width:100%;max-width:820px;perspective:1000px;
-}
-.mem-card{
-  position:relative;height:260px;border-radius:20px;overflow:hidden;
-  background:rgba(255,253,249,.55);
-  backdrop-filter:blur(16px) saturate(1.3);
-  border:1px solid rgba(255,255,255,.75);
-  box-shadow:0 8px 32px rgba(74,63,68,.06), inset 0 1px 0 rgba(255,255,255,.85);
-  transform-style:preserve-3d;
-  transition:transform .15s ease-out,box-shadow .3s;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-}
-.mem-card::before{
-  content:"";position:absolute;inset:0;
-  background:conic-gradient(from 45deg at 30% 30%, rgba(251,208,223,.15) 0deg 90deg, rgba(255,224,138,.12) 90deg 180deg, rgba(165,124,255,.1) 180deg 270deg, rgba(111,224,200,.1) 270deg 360deg);
-  pointer-events:none;opacity:.8;
-}
-.mem-card:hover{box-shadow:0 16px 48px rgba(242,109,154,.12), inset 0 1px 0 rgba(255,255,255,.9);}
-.mem-card .mem-icon{font-size:36px;opacity:.7;}
-.mem-card .mem-label{font-size:12px;color:var(--ink-soft);letter-spacing:.05em;text-align:center;padding:0 20px;line-height:2;}
-.mem-card .mem-tag{
-  position:absolute;top:14px;left:14px;
-  font-size:10px;letter-spacing:.12em;color:var(--pink);
-  background:rgba(255,255,255,.75);border:1px solid var(--line);
-  border-radius:999px;padding:3px 12px;
-}
-
 /* ==================== 祝福弹窗 ==================== */
 #blessing{
   position:fixed;inset:0;z-index:9500;
@@ -905,23 +875,8 @@ a,button,input,textarea{cursor:none;}
     </div>
   </div>
 
-  <!-- 第 3 页：视频 2 -->
-  <div class="page" data-page="2" id="videoPage2">
-    <h2 class="sec-title">大喵的神秘摩斯电码</h2>
-    <div class="divider" style="margin-bottom:20px;"></div>
-    <div class="content-wrap">
-      <div class="content-image-card">
-        <div class="video-placeholder">
-          <span class="icon">▶</span>
-          <span>视频位置</span>
-        </div>
-        <textarea class="text-overlay" id="overlayText2" maxlength="200" placeholder="在图上写一点…"></textarea>
-      </div>
-    </div>
-  </div>
-
-  <!-- 第 4 页：图片 + 黄色区域文本框 + 按钮 -->
-  <div class="page" data-page="3" id="contentPage">
+  <!-- 第 3 页：图片 + 黄色区域文本框 + 按钮 -->
+  <div class="page" data-page="2" id="contentPage">
     <h2 class="sec-title">大喵的神秘代码</h2>
     <div class="divider" style="margin-bottom:20px;"></div>
     <div class="content-wrap">
@@ -962,39 +917,28 @@ foreach ($k in $ks) {
     </div>
   </div>
 
-  <!-- ========== 第 5 页：滑动文字页 ========== -->
-  <div class="page" data-page="4" id="scrollPage">
+  <!-- ========== 第 4 页：滑动文字页 ========== -->
+  <div class="page" data-page="3" id="scrollPage">
     <h2 class="sec-title">来自暖暖的小纸条</h2>
     <div class="divider" style="margin-bottom:20px;"></div>
     <div class="scroll-stage">
       <div class="scroll-text-overlay">
         <div class="scroll-text-inner" style="--scrollDur:14s;">
-          暖暖，生日快乐！
+          还没写对不起😭
+无料肝了半个月，网站实在做不完了。这个网站会在后期进行完善
+目前只能展示几个还算有意思（？的交互
+过了今夜暖暖宝宝的生日就到了，明天又是新的一天呢~晚安
+不管之后你还会不会来看看，谢谢你愿意打开它，暖妈你真好😘
 
-这是暖暖偷偷藏着的小纸条哦~
-每一段话，都像是风在轻轻说———
-
-谢谢你一直在这里，
-谢谢你陪着暖暖走过那么多个日子。
-
-都是大喵心里最亮的星光。
-
-今天的蛋糕很甜，
-今天的蜡烛很暖，
-今天的你，也一定要开开心心呀。
-
-愿你的愿望都能实现，
-愿你的每一天都闪闪发光。
-
-—— 大喵留
+——来自程序
         </div>
       </div>
-      <a class="voice-link" href="#" target="_blank">语音版慎入→</a>
+      <a class="voice-link" href="https://scrifox.github.io/NikkinikkiMomo/nuannuandeqiyuan/ThedayofHerarrival/" target="_blank">语音版慎入→</a>
     </div>
   </div>
 
-  <!-- 第 6 页：许愿 -->
-  <div class="page" data-page="5">
+  <!-- 第 5 页：许愿 -->
+  <div class="page" data-page="4">
     <h2 class="sec-title">写下你给暖暖的祝福吧</h2>
     <p class="sec-sub" style="font-family:'Zen Maru Gothic','M PLUS Rounded 1c','PingFang SC',sans-serif; font-size:15px; letter-spacing:.15em; color:var(--pink);">愿 望 悄 悄 说 给 暖 暖 听</p>
     <div class="divider"></div>
@@ -1005,8 +949,8 @@ foreach ($k in $ks) {
     <p id="wishCount">今夜已有 <b id="wishNum">0</b> 个愿望升上星空</p>
   </div>
 
-  <!-- 第 7 页：蛋糕 -->
-  <div class="page" data-page="6">
+  <!-- 第 6 页：蛋糕 -->
+  <div class="page" data-page="5">
     <h2 class="sec-title">暖暖的生日蛋糕</h2>
     <p class="sec-sub">帮暖暖点上蜡烛，等她许下愿望，然后轻轻吹灭</p>
     <div class="divider"></div>
@@ -1050,32 +994,8 @@ foreach ($k in $ks) {
     </div>
   </div>
 
-  <!-- 第 8 页：回忆 -->
-  <div class="page" data-page="7">
-    <h2 class="sec-title">闪闪发光的回忆</h2>
-    <p class="sec-sub">把照片放进卡片里，每一张都会和星星一样亮</p>
-    <div class="divider"></div>
-    <div class="cards">
-      <div class="mem-card">
-        <span class="mem-tag">第一颗星</span>
-        <div class="mem-icon">🌸</div>
-        <p class="mem-label">在这里放一张照片<br>和一句想说的话</p>
-      </div>
-      <div class="mem-card">
-        <span class="mem-tag">第二颗星</span>
-        <div class="mem-icon">🎂</div>
-        <p class="mem-label">在这里放一张照片<br>记录今年的生日</p>
-      </div>
-      <div class="mem-card">
-        <span class="mem-tag">第三颗星</span>
-        <div class="mem-icon">🎀</div>
-        <p class="mem-label">在这里放一张照片<br>许下明年的约定</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- 第 9 页：页脚 -->
-  <div class="page" data-page="8" id="page-footer">
+  <!-- 第 7 页：页脚 -->
+  <div class="page" data-page="6" id="page-footer">
     <span class="foot-star">✦</span>
     <p>
       愿她眼里的星光，愿你眼中的璀璨，永远明亮；<br>
@@ -1099,7 +1019,7 @@ foreach ($k in $ks) {
    配置区
    ========================================================= */
 const CONFIG = {
-  blessing: "亲爱的搭配师：\n\n我许下的愿望，\n是关于我和搭配师的呢
+  blessing: "亲爱的搭配师：\n\n我许下的愿望，\n是关于我和搭配师的呢。\n\n谢谢你一直陪在暖暖身边，\n愿你的每一天都被温柔照亮。",
   wishKey: "xingxing_wishes_v1",
 };
 
@@ -1465,33 +1385,7 @@ document.getElementById("blessingClose").addEventListener("click", () => {
 });
 
 /* =========================================================
-   8. 回忆卡片倾斜
-   ========================================================= */
-document.querySelectorAll(".mem-card").forEach(card => {
-  card.addEventListener("mousemove", (e) => {
-    const r = card.getBoundingClientRect();
-    const rx = ((e.clientY - r.top) / r.height - 0.5) * -8;
-    const ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
-    card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
-  });
-  card.addEventListener("mouseleave", () => {
-    card.style.transform = "rotateX(0) rotateY(0)";
-  });
-  card.addEventListener("touchmove", (e) => {
-    const t = e.touches[0];
-    if (!t) return;
-    const r = card.getBoundingClientRect();
-    const rx = ((t.clientY - r.top) / r.height - 0.5) * -8;
-    const ry = ((t.clientX - r.left) / r.width - 0.5) * 8;
-    card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
-  }, { passive: true });
-  card.addEventListener("touchend", () => {
-    card.style.transform = "rotateX(0) rotateY(0)";
-  }, { passive: true });
-});
-
-/* =========================================================
-   9. 音乐
+   8. 音乐
    ========================================================= */
 const bgm = document.getElementById("bgm");
 const musicBtn = document.getElementById("musicBtn");
@@ -1534,7 +1428,7 @@ bgm.addEventListener("error", () => {
 });
 
 /* =========================================================
-   10. 内容页：图片 + 黄色区域文本框
+   9. 内容页：图片 + 黄色区域文本框
    ========================================================= */
 (function contentPage(){
   const img = document.getElementById("contentImg");
@@ -1567,14 +1461,11 @@ bgm.addEventListener("error", () => {
 })();
 
 /* =========================================================
-   11. 两个视频页：图上文本框自动保存
+   10. 视频页：图上文本框自动保存（第3页已删除，仅保留视频1）
    ========================================================= */
 (function videoPages(){
   const overlay1 = document.getElementById("overlayText1");
-  const overlay2 = document.getElementById("overlayText2");
-
   const KEY1 = "xingxing_overlay_video1_v1";
-  const KEY2 = "xingxing_overlay_video2_v1";
 
   if (overlay1) {
     try {
@@ -1583,16 +1474,6 @@ bgm.addEventListener("error", () => {
     } catch(e) {}
     overlay1.addEventListener("input", () => {
       try { localStorage.setItem(KEY1, overlay1.value); } catch(e) {}
-    });
-  }
-
-  if (overlay2) {
-    try {
-      const s = localStorage.getItem(KEY2);
-      if (s) overlay2.value = s;
-    } catch(e) {}
-    overlay2.addEventListener("input", () => {
-      try { localStorage.setItem(KEY2, overlay2.value); } catch(e) {}
     });
   }
 })();
